@@ -40,6 +40,7 @@
 - [[Measure Curve With 3 Points As Circle Keep Con]]
 - [[Measure Radius Surface]]
 - [[Measure Radius Surface Keep Con]]
+- [[Publish Hybrid Shapes In Geometric Set]]
 - [[Reorder Geometric Set Alphabetically]]
 - [[Translate Direction Distance Keep Name]]
 

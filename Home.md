@@ -65,6 +65,7 @@ Scripts that require an open CATPart document.
 | [[Measure Curve With 3 Points As Circle Keep Con]] | Same as above but keeps the construction geometry |
 | [[Measure Radius Surface]] | Measures the radius of a surface by intersection and 3-point circle |
 | [[Measure Radius Surface Keep Con]] | Same as above but keeps the construction geometry |
+| [[Publish Hybrid Shapes In Geometric Set]] | Publishes all hybrid shapes in a selected geometric set |
 | [[Reorder Geometric Set Alphabetically]] | Sorts all elements inside a geometric set alphabetically by name |
 | [[Translate Direction Distance Keep Name]] | Translates hybrid shapes by a direction and distance, preserving names |
 

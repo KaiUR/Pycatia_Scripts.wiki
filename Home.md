@@ -43,6 +43,7 @@ Scripts that require an open CATPart document.
 | Script | Description |
 |---|---|
 | [[Axis To Axis Keep Name]] | Moves hybrid shapes from one axis system to another, preserving names |
+| [[Axis To Axis Keep Name And Structure]] | Axis-to-axis transformation on all shapes in a geometric set, preserving names and structure |
 | [[Batch Isolate Geometric Set]] | Isolates every element in a geometric set as a datum in one operation |
 | [[Check Duplicate Names In Geometric Set]] | Scans a geometric set and reports any elements that share a name |
 | [[Copy Geometric Set To New Part]] | Copies a selected geometric set and all its contents into a new blank CATPart |
@@ -68,6 +69,7 @@ Scripts that require an open CATPart document.
 | [[Publish Hybrid Shapes In Geometric Set]] | Publishes all hybrid shapes in a selected geometric set |
 | [[Reorder Geometric Set Alphabetically]] | Sorts all elements inside a geometric set alphabetically by name |
 | [[Translate Direction Distance Keep Name]] | Translates hybrid shapes by a direction and distance, preserving names |
+| [[Translate Direction Distance Keep Name And Structure]] | Translates all shapes in a geometric set by direction and distance, preserving names and structure |
 
 ---
 

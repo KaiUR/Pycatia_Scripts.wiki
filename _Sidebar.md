@@ -18,6 +18,7 @@
 
 **[[Part Document Scripts]]**
 - [[Axis To Axis Keep Name]]
+- [[Axis To Axis Keep Name And Structure]]
 - [[Batch Isolate Geometric Set]]
 - [[Check Duplicate Names In Geometric Set]]
 - [[Copy Geometric Set To New Part]]
@@ -43,6 +44,7 @@
 - [[Publish Hybrid Shapes In Geometric Set]]
 - [[Reorder Geometric Set Alphabetically]]
 - [[Translate Direction Distance Keep Name]]
+- [[Translate Direction Distance Keep Name And Structure]]
 
 ---
 

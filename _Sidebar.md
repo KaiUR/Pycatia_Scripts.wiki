@@ -8,19 +8,27 @@
 ---
 
 **[[Any Document Scripts]]**
+- [[Find And Select By Name]]
 - [[Hide Planes And Axis Systems]]
 - [[Rename Hybrid Shapes]]
 - [[Replace Name Hybrid Shapes]]
+- [[Toggle Show Hide Geometric Set]]
 
 ---
 
 **[[Part Document Scripts]]**
 - [[Axis To Axis Keep Name]]
+- [[Batch Isolate Geometric Set]]
+- [[Check Duplicate Names In Geometric Set]]
+- [[Copy Geometric Set To New Part]]
 - [[Create ISM OSM STEP Files]]
+- [[Export All Parameters To CSV]]
+- [[Export Geometric Set Structure To CSV]]
 - [[Export Points Axis and Geo Set To CSV]]
 - [[Export Points Axis and Geo Set To XYZ]]
 - [[Export Points Geo Set To CSV]]
 - [[Export Points Geo Set To XYZ]]
+- [[Extract Boundary Curves]]
 - [[IGES Export Curve Axis]]
 - [[Insert Points Catia]]
 - [[Insert Points Catia With Names]]
@@ -32,13 +40,18 @@
 - [[Measure Curve With 3 Points As Circle Keep Con]]
 - [[Measure Radius Surface]]
 - [[Measure Radius Surface Keep Con]]
+- [[Reorder Geometric Set Alphabetically]]
 - [[Translate Direction Distance Keep Name]]
 
 ---
 
 **[[Process Document Scripts]]**
+- [[Check Operation Parameters Against Limits]]
+- [[Export NC Program Names To CSV]]
 - [[Export Process Table Parameters]]
 - [[Export Resource List]]
+- [[Export Tool List From Process]]
+- [[Rename Operations From Tool Name]]
 
 ---
 

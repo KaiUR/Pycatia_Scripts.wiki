@@ -4,8 +4,12 @@ Scripts in this category require an open CATProcess document.
 
 | Script | Description |
 |---|---|
+| [[Check Operation Parameters Against Limits]] | Checks all operation parameters against predefined min/max limits and flags violations |
+| [[Export NC Program Names To CSV]] | Exports all manufacturing program names and descriptions to CSV |
 | [[Export Process Table Parameters]] | Exports machining parameters from all operations to an Excel file |
 | [[Export Resource List]] | Exports the names of all resources in a process document to CSV |
+| [[Export Tool List From Process]] | Exports all cutting tools from a process document to Excel |
+| [[Rename Operations From Tool Name]] | Automatically renames each operation to match the assigned tool name |
 
 ---
 

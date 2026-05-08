@@ -60,3 +60,8 @@
 
 **[[Product Document Scripts]]**
 - [[Save Child Parts To STEP]]
+
+---
+
+**Legal**
+- [[Privacy Policy]]

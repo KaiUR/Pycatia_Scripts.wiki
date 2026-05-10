@@ -1,7 +1,7 @@
 # Involute Gear Generator
 
 **File:** `Part_Document_Scripts/Involute_Gear_Generator_Mathamatical.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part
 
 ---
@@ -86,7 +86,7 @@ All warnings allow you to proceed anyway.
 
 Parameters are saved automatically to:
 ```
-%APPDATA%\InvoluteGearTool\user_presets.json
+%APPDATA%\pycatia_scripts\Involute_Gear_Generator_Mathamatical\user_presets.json
 ```
 The next time the script runs, your last-used values are pre-filled in the dialog.
 

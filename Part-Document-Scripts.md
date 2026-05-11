@@ -20,7 +20,6 @@ Scripts in this category require an open CATPart document. They will not work on
 | [[IGES Export Curve Axis]] | Exports curves as IGES after moving them to the absolute axis |
 | [[Insert Points Catia]] | Imports points from a TXT or CSV file into CATIA |
 | [[Insert Points Catia With Names]] | Imports named points from a TXT or CSV file into CATIA |
-| [[Involute Gear Generator]] | Generates a fully parametric involute spur gear |
 | [[Join Explicit No Connect]] | Joins surfaces or curves without checking for connexity |
 | [[Join Explicit No Connect Curve]] | Joins curves without checking for connexity |
 | [[Join Explicit No Connect Surface]] | Joins surfaces without checking for connexity |

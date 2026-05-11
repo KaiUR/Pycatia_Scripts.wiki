@@ -33,7 +33,6 @@
 - [[IGES Export Curve Axis]]
 - [[Insert Points Catia]]
 - [[Insert Points Catia With Names]]
-- [[Involute Gear Generator]]
 - [[Join Explicit No Connect]]
 - [[Join Explicit No Connect Curve]]
 - [[Join Explicit No Connect Surface]]
@@ -45,6 +44,11 @@
 - [[Reorder Geometric Set Alphabetically]]
 - [[Translate Direction Distance Keep Name]]
 - [[Translate Direction Distance Keep Name And Structure]]
+
+---
+
+**[[Shape Generation Scripts]]**
+- [[Involute Gear Generator]]
 
 ---
 

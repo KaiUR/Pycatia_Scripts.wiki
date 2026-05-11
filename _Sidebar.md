@@ -10,6 +10,7 @@
 **Contributing**
 - [[Writing Scripts]]
 - [[Script Templates]]
+- [[Common Functions]]
 
 ---
 

@@ -152,6 +152,26 @@ Ready-to-use starting points are in `setup/templates/` in the repository. See [[
 
 ---
 
+## Common Functions
+
+`setup/templates/common_functions.py` is a reference file of helper functions that appear across many scripts in the collection. Copy the functions you need directly into your own script — do not import the file.
+
+Included functions:
+
+| Function | Category | Used in |
+|---|---|---|
+| `searchHybridBody` | Geometric set navigation | Most Part Document scripts |
+| `searchHybridBodyWithPath` | Geometric set navigation | Scripts that report set paths |
+| `create_datum` | Geometry operations | Isolate / datum-ise hybrid shapes |
+| `collect_all_names` | Geometry operations | Recursive name audits |
+| `normalize_vector`, `dot_product`, `cross_product`, `are_collinear` | Coordinate maths | Geometry measurement scripts |
+| `coords_relative_to_axis` | Coordinate maths | Axis-relative measurement |
+| `get_path` | File input | Scripts with a file-picker dialog |
+
+All Part Document templates already include `searchHybridBody` and `create_datum`. See [[Common Functions]] for the full reference with signatures and usage examples.
+
+---
+
 ## Contributing Scripts
 
 See [CONTRIBUTING.md](https://github.com/KaiUR/Pycatia_Scripts/blob/main/CONTRIBUTING.md) for full contribution guidelines including pull request process and code style.

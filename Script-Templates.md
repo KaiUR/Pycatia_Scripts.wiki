@@ -52,6 +52,8 @@ Standard block at the top. Only add what the script actually uses.
 
 Place utility functions — geometry helpers, recursive searches, datum creators — between the imports and `if __name__ == "__main__":`. Keep them pure (no side effects, no global state).
 
+All Part Document templates already include `searchHybridBody` and `create_datum`. Additional helpers (`searchHybridBodyWithPath`, `collect_all_names`, coordinate maths, `get_path`) are available in `setup/templates/common_functions.py` — copy what you need. See [[Common Functions]] for the full reference.
+
 ### 4. Entry Point
 
 All CATIA interaction happens inside `if __name__ == "__main__":`. This is the standard Python pattern that prevents the code running when the file is imported, and is required for the app's hash check to work correctly.

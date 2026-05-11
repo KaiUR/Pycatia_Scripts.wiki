@@ -98,4 +98,5 @@ Scripts that require an open CATProduct document.
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/YOUR_USERNAME/Pycatia_Scripts/blob/main/CONTRIBUTING.md) for guidelines on submitting new scripts or reporting issues.
+- [[Writing Scripts]] — folder structure, header format, naming, and the persistent data pattern
+- [CONTRIBUTING.md](https://github.com/KaiUR/Pycatia_Scripts/blob/main/CONTRIBUTING.md) — full guidelines for submitting new scripts or reporting issues

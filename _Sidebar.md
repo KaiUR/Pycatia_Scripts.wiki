@@ -7,6 +7,11 @@
 
 ---
 
+**Contributing**
+- [[Writing Scripts]]
+
+---
+
 **[[Any Document Scripts]]**
 - [[Find And Select By Name]]
 - [[Hide Planes And Axis Systems]]

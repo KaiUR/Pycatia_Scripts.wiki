@@ -99,4 +99,5 @@ Scripts that require an open CATProduct document.
 ## Contributing
 
 - [[Writing Scripts]] — folder structure, header format, naming, and the persistent data pattern
+- [[Script Templates]] — copy-paste starting points for every document type and complexity level
 - [CONTRIBUTING.md](https://github.com/KaiUR/Pycatia_Scripts/blob/main/CONTRIBUTING.md) — full guidelines for submitting new scripts or reporting issues

@@ -146,6 +146,12 @@ See [[Involute Gear Generator]] and [[Check Operation Parameters Against Limits]
 
 ---
 
+## Templates
+
+Ready-to-use starting points are in `setup/templates/` in the repository. See [[Script Templates]] for the full table and step-by-step guide.
+
+---
+
 ## Contributing Scripts
 
 See [CONTRIBUTING.md](https://github.com/KaiUR/Pycatia_Scripts/blob/main/CONTRIBUTING.md) for full contribution guidelines including pull request process and code style.

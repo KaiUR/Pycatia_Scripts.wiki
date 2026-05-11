@@ -9,6 +9,7 @@
 
 **Contributing**
 - [[Writing Scripts]]
+- [[Script Templates]]
 
 ---
 

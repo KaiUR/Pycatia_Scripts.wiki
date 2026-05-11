@@ -1,7 +1,7 @@
 # Export Process Table Parameters
 
 **File:** `Process_Document_Scripts/Export_Process_Table_Parameters.py`  
-**Version:** 1.1  
+**Version:** 1.2  
 **Document Type:** CATProcess
 
 ---
@@ -9,6 +9,8 @@
 ## Description
 
 Exports machining parameters from all operations in a process document to a formatted Excel file. Each Part Operation gets its own worksheet. Captures stepover, machining tolerance, depth of cut, offset on part, offset on check, and depth of cut by level for each operation.
+
+The output sheet uses a navy header row, alternating white/light-blue row bands per operation, bold programme names, and a frozen header row to aid readability.
 
 Tested operation types: **Sweep, Pencil, Contour Driven**.
 

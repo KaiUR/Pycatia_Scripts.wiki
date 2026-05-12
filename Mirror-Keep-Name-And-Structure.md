@@ -1,7 +1,7 @@
 # Mirror Keep Name And Structure
 
 **File:** `Part_Document_Scripts/Mirror_Keep_Name_And_Structure.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---

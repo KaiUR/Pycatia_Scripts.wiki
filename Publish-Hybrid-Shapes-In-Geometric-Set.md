@@ -1,7 +1,7 @@
 # Publish Hybrid Shapes In Geometric Set
 
 **File:** `Part_Document_Scripts/Publish_Hybrid_Shapes_In_Geometric_Set.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part
 
 ---

@@ -1,7 +1,7 @@
 # Copy Geometric Set To New Part
 
 **File:** `Part_Document_Scripts/Copy_Geometric_Set_To_New_Part.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---

@@ -1,7 +1,7 @@
 # Export Points — Axis and Geo Set To CSV
 
 **File:** `Part_Document_Scripts/Export_Points_Select_Axis_and_Geo_Set_To_CSV.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part
 
 ---

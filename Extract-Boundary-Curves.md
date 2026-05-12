@@ -1,7 +1,7 @@
 # Extract Boundary Curves
 
 **File:** `Part_Document_Scripts/Extract_Boundary_Curves.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---

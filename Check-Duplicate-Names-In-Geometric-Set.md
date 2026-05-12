@@ -1,7 +1,7 @@
 # Check Duplicate Names In Geometric Set
 
 **File:** `Part_Document_Scripts/Check_Duplicate_Names_In_Geometric_Set.py`  
-**Version:** 1.2  
+**Version:** 1.3  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---

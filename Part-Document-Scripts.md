@@ -31,6 +31,10 @@ Scripts in this category require an open CATPart document. They will not work on
 | [[Mirror Keep Name And Structure]] | Mirror on all shapes in a geometric set about a plane, preserving names and structure |
 | [[Publish Hybrid Shapes In Geometric Set]] | Publishes all hybrid shapes in a selected geometric set |
 | [[Reorder Geometric Set Alphabetically]] | Sorts all elements inside a geometric set alphabetically by name |
+| [[Rotate Angle Keep Name]] | Rotates hybrid shapes by an angle around an axis, preserving names |
+| [[Rotate Angle Keep Name And Structure]] | Rotates all shapes in a geometric set by an angle, preserving names and structure |
+| [[Rotate Three Points Keep Name]] | Rotates hybrid shapes using three points definition, preserving names |
+| [[Rotate Three Points Keep Name And Structure]] | Rotates all shapes in a geometric set using three points, preserving names and structure |
 | [[Translate Direction Distance Keep Name]] | Translates hybrid shapes by a direction and distance, preserving names |
 | [[Translate Direction Distance Keep Name And Structure]] | Translates all shapes in a geometric set by direction and distance, preserving names and structure |
 

@@ -51,6 +51,10 @@
 - [[Mirror Keep Name And Structure]]
 - [[Publish Hybrid Shapes In Geometric Set]]
 - [[Reorder Geometric Set Alphabetically]]
+- [[Rotate Angle Keep Name]]
+- [[Rotate Angle Keep Name And Structure]]
+- [[Rotate Three Points Keep Name]]
+- [[Rotate Three Points Keep Name And Structure]]
 - [[Translate Direction Distance Keep Name]]
 - [[Translate Direction Distance Keep Name And Structure]]
 

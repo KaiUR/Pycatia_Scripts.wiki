@@ -1,7 +1,7 @@
 # Insert Points Catia
 
 **File:** `Part_Document_Scripts/Insert_Points_Catia.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part
 
 ---

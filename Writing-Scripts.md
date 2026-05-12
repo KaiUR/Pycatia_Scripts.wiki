@@ -146,6 +146,43 @@ See [[Involute Gear Generator]] and [[Check Operation Parameters Against Limits]
 
 ---
 
+## Raising Dialogs Above CATIA
+
+CATIA holds the Windows foreground lock, so a plain `wx.Dialog` will appear **behind** the CATIA window. Every script that shows a dialog must include the `_bring_to_front` helper and call it via `wx.CallAfter` before `ShowModal()`:
+
+```python
+import ctypes
+
+def _bring_to_front(window):
+    u32 = ctypes.windll.user32
+    hwnd = window.GetHandle()
+    fg_hwnd = u32.GetForegroundWindow()
+    fg_tid = u32.GetWindowThreadProcessId(fg_hwnd, None)
+    our_tid = ctypes.windll.kernel32.GetCurrentThreadId()
+    if fg_tid != our_tid:
+        u32.AttachThreadInput(fg_tid, our_tid, True)
+    u32.BringWindowToTop(hwnd)
+    u32.SetForegroundWindow(hwnd)
+    if fg_tid != our_tid:
+        u32.AttachThreadInput(fg_tid, our_tid, False)
+```
+
+Call it at the show site — **not** before `ShowModal`:
+
+```python
+dlg = ScriptDialog(None)
+wx.CallAfter(_bring_to_front, dlg)   # scheduled into ShowModal's event loop
+result = dlg.ShowModal()
+```
+
+`wx.CallAfter` schedules the call to run during `ShowModal`'s event loop, at which point the dialog is already visible and has a valid window handle. Calling `_bring_to_front` before `ShowModal` does nothing — the window does not exist yet.
+
+`wx.STAY_ON_TOP` alone is not sufficient because it cannot override the foreground lock that CATIA holds. It can still be added to the dialog style as a secondary layer to prevent CATIA from covering the dialog after it has been raised, but `_bring_to_front` is the primary mechanism.
+
+All dialog templates in `setup/templates/` already include this helper.
+
+---
+
 ## Templates
 
 Ready-to-use starting points are in `setup/templates/` in the repository. See [[Script Templates]] for the full table and step-by-step guide.

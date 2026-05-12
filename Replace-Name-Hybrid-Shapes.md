@@ -1,7 +1,7 @@
 # Replace Name Hybrid Shapes
 
 **File:** `Any_Document_Scripts/Replace_Name_Hybrid_Shapes.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part, Product, or Process
 
 ---

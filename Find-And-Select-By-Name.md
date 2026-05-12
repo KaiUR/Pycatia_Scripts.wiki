@@ -1,7 +1,7 @@
 # Find And Select By Name
 
 **File:** `Any_Document_Scripts/Find_And_Select_By_Name.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part, Product, or Process
 
 ---

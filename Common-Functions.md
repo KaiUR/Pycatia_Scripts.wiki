@@ -189,7 +189,7 @@ coords = coords_relative_to_axis(part, spa_workbench, my_axis, my_point)
 
 ### `get_path`
 
-Opens a wx file-open dialog and returns the selected file path, or `None` if cancelled. Requires `wx.App(None)` to already be initialised.
+Opens a wx file-open dialog and returns the selected file path, or `None` if cancelled. The dialog is automatically raised above CATIA using `_bring_to_front` (defined as a nested function inside `get_path` to keep it self-contained). Imports `wx` and `ctypes` internally — no `wx.App(None)` call is needed before calling this function.
 
 ```python
 def get_path(wildcard):
@@ -202,7 +202,6 @@ def get_path(wildcard):
 **Returns:** Selected file path as a string, or `None` if cancelled.
 
 ```python
-app = wx.App(None)
 path = get_path('*.txt;*.csv')
 if path is None:
     exit()

@@ -28,8 +28,8 @@ Rotates every hybrid shape inside a selected geometric set using a three-point d
 1. Open a CATPart document containing a geometric set and three points defining the rotation
 2. Run the script
 3. **Selection 1:** Select the **geometric set** to rotate
-4. **Selection 2:** Select the **center point** (pivot of the rotation)
-5. **Selection 3:** Select the **start point** (defines the from-direction)
+4. **Selection 2:** Select the **start point** (defines the from-direction)
+5. **Selection 3:** Select the **center point** (pivot of the rotation)
 6. **Selection 4:** Select the **end point** (defines the to-direction)
 7. The rotated structure is created inside the current in-work geometric set
 

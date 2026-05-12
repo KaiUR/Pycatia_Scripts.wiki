@@ -28,8 +28,8 @@ Rotates selected hybrid shapes using a three-point definition (center, start, en
 1. Open a CATPart document with hybrid shapes and three points defining the rotation
 2. Run the script
 3. **Selection 1:** Select the **hybrid shapes** to rotate — click OK when done
-4. **Selection 2:** Select the **center point** (pivot of the rotation)
-5. **Selection 3:** Select the **start point** (defines the from-direction)
+4. **Selection 2:** Select the **start point** (defines the from-direction)
+5. **Selection 3:** Select the **center point** (pivot of the rotation)
 6. **Selection 4:** Select the **end point** (defines the to-direction)
 7. Rotated shapes are created as datums in the current in-work geometric set with the same names as the source shapes
 

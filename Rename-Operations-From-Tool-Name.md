@@ -25,7 +25,7 @@ Cycles through all manufacturing programs in the active process document and ren
 
 ## Usage
 
-1. Open a CATProcess document in CATIA/DELMIA
+1. Open a CATProcess document in CATIA
 2. Run the script — no user input is required
 3. All operations are renamed and a count of renames is printed to the console
 

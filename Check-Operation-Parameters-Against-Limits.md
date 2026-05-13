@@ -29,7 +29,7 @@ Tested operation types: **Sweep, Pencil, Contour Driven**.
 
 ## Usage
 
-1. Open a CATProcess document in CATIA / DELMIA
+1. Open a CATProcess document in CATIA
 2. Run the script — the **Parameter Limit Checker** dialog opens
 3. Review and adjust the min / max limits as needed
 4. Click **OK** — the script checks all operations and shows the result

@@ -25,7 +25,7 @@ Cycles through all part operations in the active process document and exports th
 
 ## Usage
 
-1. Open a CATProcess document in CATIA/DELMIA
+1. Open a CATProcess document in CATIA
 2. Run the script — no user input is required
 3. A file named `NC_Program_List.csv` is created in the current working directory
 

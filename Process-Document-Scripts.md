@@ -14,6 +14,6 @@ Scripts in this category require an open CATProcess document.
 ---
 
 **Requirements for all scripts in this category:**
-- CATIA V5 / DELMIA running with an open CATProcess document
+- CATIA V5 running with an open CATProcess document
 - Python >= 3.10
 - pycatia >= 0.9.5

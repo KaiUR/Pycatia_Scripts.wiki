@@ -26,7 +26,7 @@ Exports all unique cutting tools found across all manufacturing programs in the 
 
 ## Usage
 
-1. Open a CATProcess document in CATIA/DELMIA containing tool changes
+1. Open a CATProcess document in CATIA containing tool changes
 2. Run the script — no user input is required
 3. An Excel file named `Tool_List.xlsx` is created in the current working directory and opens automatically
 

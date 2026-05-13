@@ -30,7 +30,7 @@ Tested operation types: **Sweep, Pencil, Contour Driven**.
 
 ## Usage
 
-1. Open a CATProcess document in CATIA/DELMIA
+1. Open a CATProcess document in CATIA
 2. Run the script
 3. An Excel file named `Process_Table.xlsx` is created in the current working directory
 4. The file opens automatically when complete

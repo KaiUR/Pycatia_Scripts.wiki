@@ -1,7 +1,7 @@
 # Mirror Keep Name
 
 **File:** `Part_Document_Scripts/Mirror_Keep_Name.py`  
-**Version:** 1.1  
+**Version:** 1.2  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---
@@ -25,10 +25,10 @@ Mirrors selected hybrid shapes about a plane using a CATIA Symmetry operation, w
 
 ## Usage
 
-1. Open a CATPart document with hybrid shapes and an axis system
+1. Open a CATPart document with hybrid shapes and a plane or axis system
 2. Run the script
 3. **Selection 1:** Select the **hybrid shapes** to mirror — click OK when done
-4. **Selection 2:** Select a **face of an axis system** to define the mirror plane
+4. **Selection 2:** Select a **plane, axis system, or face of an axis system** to define the mirror plane
 5. Mirrored shapes are created as datums in the current in-work geometric set with the same names as the source shapes
 
 ---
@@ -43,7 +43,7 @@ Mirrors selected hybrid shapes about a plane using a CATIA Symmetry operation, w
 
 ## Notes
 
-- The mirror plane must be defined by selecting a **face of an axis system** — selecting other geometry types will cause the script to exit with an error
+- The mirror plane can be any plane, axis system, or face of an axis system
 - The script supports Points (type 1), Curves (type 2), Lines (type 3), Circles (type 4), and Surfaces (type 5)
 - Source shapes are not deleted or modified
 - For mirroring all shapes in a geometric set at once use [[Mirror Keep Name And Structure]]

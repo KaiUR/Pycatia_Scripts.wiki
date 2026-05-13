@@ -25,10 +25,10 @@ Mirrors every hybrid shape inside a selected geometric set about a plane using a
 
 ## Usage
 
-1. Open a CATPart document containing a geometric set and an axis system
+1. Open a CATPart document containing a geometric set and a plane or axis system
 2. Run the script
 3. **Selection 1:** Select the **geometric set** to mirror
-4. **Selection 2:** Select a **face of an axis system** to define the mirror plane
+4. **Selection 2:** Select a **plane, axis system, or face of an axis system** to define the mirror plane
 5. The mirrored structure is created inside the current in-work geometric set
 
 ---
@@ -51,7 +51,7 @@ A child geometric set named after the source is created inside the in-work objec
 
 ## Notes
 
-- The mirror plane must be defined by selecting a **face of an axis system** — selecting other geometry types will cause the script to exit with an error
+- The mirror plane can be any plane, axis system, or face of an axis system
 - All results are datums — no parametric link to source geometry
 - The source geometric set is not modified
 - For mirroring individual selected shapes rather than a whole set use [[Mirror Keep Name]]

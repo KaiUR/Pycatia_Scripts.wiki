@@ -1,7 +1,7 @@
 # Measure Radius Surface
 
 **File:** `Part_Document_Scripts/Measure_Radius_Surface.py`  
-**Version:** 1.2  
+**Version:** 1.3  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---
@@ -61,9 +61,9 @@ All construction geometry is deleted after the result is shown.
 
 1. A plane normal to the selected edge at its midpoint is created
 2. The surface is intersected with this plane to produce a curve
-3. Three points are placed at 20%, 50%, and 80% along the intersection curve
-4. The points are checked for collinearity — if collinear the surface is planar and radius is reported as 0
-5. A circle is fitted through the three points and the radius is measured
+3. An extremum point along direction (1, 2, 3) is used as an anchor; three datum points are placed at 20%, 50%, and 80% along the intersection curve
+4. The datum points are checked for collinearity — if collinear the surface is planar and radius is reported as 0
+5. A circle is fitted through the three datum points and the radius is measured
 
 ---
 

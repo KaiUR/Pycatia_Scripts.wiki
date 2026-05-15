@@ -1,7 +1,7 @@
 # Measure Radius Surface — Keep Construction
 
 **File:** `Part_Document_Scripts/Measure_Radius_Surface_Keep_Con.py`  
-**Version:** 1.2  
+**Version:** 1.3  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---
@@ -41,6 +41,15 @@ A message box showing:
 ```
 Radius: 25.43mm
 Diameter: 50.86mm
+```
+
+If the surface is planar in the selected direction (points are collinear):
+```
+Radius: 0mm
+Diameter: 0mm
+
+Surface is Planar in selected direction
+Points are colinear
 ```
 
 A geometric set named `MEASURE SURFACE CURVE AS CIRCLE` is left in the part containing:

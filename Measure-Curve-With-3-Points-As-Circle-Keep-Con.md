@@ -1,7 +1,7 @@
 # Measure Curve With 3 Points As Circle — Keep Construction
 
 **File:** `Part_Document_Scripts/Measure_Curve_With_3_PTS_AS_CIRCLE_Keep_Con.py`  
-**Version:** 1.1  
+**Version:** 1.2  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---
@@ -39,6 +39,15 @@ A message box showing:
 ```
 Radius: 25.43mm
 Diameter: 50.86mm
+```
+
+If the curve is straight (points are collinear):
+```
+Radius: 0mm
+Diameter: 0mm
+
+Curve appears to be straight
+Points are colinear
 ```
 
 A geometric set named `MEASURE CURVE AS CIRCLE` is left in the part containing:

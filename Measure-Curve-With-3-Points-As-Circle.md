@@ -1,7 +1,7 @@
 # Measure Curve With 3 Points As Circle
 
 **File:** `Part_Document_Scripts/Measure_Curve_With_3_PTS_AS_CIRCLE.py`  
-**Version:** 1.1  
+**Version:** 1.2  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---
@@ -42,6 +42,15 @@ Radius: 25.43mm
 Diameter: 50.86mm
 ```
 
+If the curve is straight (points are collinear):
+```
+Radius: 0mm
+Diameter: 0mm
+
+Curve appears to be straight
+Points are colinear
+```
+
 All construction geometry (extracted curve, points, circle) is deleted after the result is shown.
 
 ---
@@ -49,10 +58,10 @@ All construction geometry (extracted curve, points, circle) is deleted after the
 ## How It Works
 
 1. The curve is extracted and converted to a datum
-2. Three points are placed on the curve using extremum points (max X, Y, Z directions)
-3. If the extremum points are coincident (large radius curves), points are placed at 20%, 50%, and 80% along the curve instead
-4. A circle is fitted through the three points
-5. The radius of the circle is measured and displayed
+2. An extremum point is created along direction (1, 2, 3) to serve as an anchor
+3. Three points are placed at 20%, 50%, and 80% along the curve anchored to the extremum
+4. The datum points are checked for collinearity — if collinear the curve is straight and the script exits
+5. A circle is fitted through the three datum points and the radius is measured
 
 ---
 

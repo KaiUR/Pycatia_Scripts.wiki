@@ -9,9 +9,13 @@ Scripts in this category require an open CATPart document. They will not work on
 | [[Batch Isolate Geometric Set]] | Isolates every element in a geometric set as a datum in one operation |
 | [[Check Duplicate Names In Geometric Set]] | Scans a geometric set and reports any elements that share a name |
 | [[Copy Geometric Set To New Part]] | Copies a selected geometric set and all its contents into a new blank CATPart |
+| [[Create Construction Planes]] | Creates a series of evenly spaced offset planes from a reference plane |
 | [[Create ISM OSM STEP Files]] | Creates two STEP files from ISM and OSM surfaces |
+| [[Delete Deactivated Features]] | Deletes all deactivated hybrid shapes inside a selected geometric set |
 | [[Export All Parameters To CSV]] | Exports all parameters from the active part to CSV |
+| [[Export Curve Lengths Surface Areas To CSV]] | Exports curve lengths (mm) and surface areas (mm²) from a geometric set to CSV |
 | [[Export Geometric Set Structure To CSV]] | Exports the full geometric set tree and its contents to CSV |
+| [[Export Mass CoG Inertia To CSV]] | Exports mass, centre of gravity and inertia tensor from solid bodies to CSV |
 | [[Export Points Axis and Geo Set To CSV]] | Exports points from a geometric set to CSV relative to a selected axis |
 | [[Export Points Axis and Geo Set To XYZ]] | Exports points from a geometric set to XYZ relative to a selected axis |
 | [[Export Points Geo Set To CSV]] | Exports points from a geometric set to CSV relative to the absolute axis |
@@ -28,13 +32,16 @@ Scripts in this category require an open CATPart document. They will not work on
 | [[Measure Radius Surface]] | Measures the radius of a surface by intersection and 3-point circle |
 | [[Measure Radius Surface Keep Con]] | Same as above but keeps the construction geometry |
 | [[Mirror Keep Name]] | Mirrors hybrid shapes about a plane, preserving names |
-| [[Mirror Keep Name And Structure]] | Mirror on all shapes in a geometric set about a plane, preserving names and structure |
+| [[Mirror Keep Name And Structure]] | Mirrors all shapes in a geometric set about a plane, preserving names and structure |
 | [[Publish Hybrid Shapes In Geometric Set]] | Publishes all hybrid shapes in a selected geometric set |
 | [[Reorder Geometric Set Alphabetically]] | Sorts all elements inside a geometric set alphabetically by name |
 | [[Rotate Angle Keep Name]] | Rotates hybrid shapes by an angle around an axis, preserving names |
 | [[Rotate Angle Keep Name And Structure]] | Rotates all shapes in a geometric set by an angle, preserving names and structure |
 | [[Rotate Three Points Keep Name]] | Rotates hybrid shapes using three points definition, preserving names |
 | [[Rotate Three Points Keep Name And Structure]] | Rotates all shapes in a geometric set using three points, preserving names and structure |
+| [[Scale Keep Name]] | Scales hybrid shapes about a centre point by a ratio, preserving names |
+| [[Scale Keep Name And Structure]] | Scales all shapes in a geometric set about a centre point by a ratio, preserving names and structure |
+| [[Spline Through Points In Geometric Set]] | Creates a spline through all points in a selected geometric set |
 | [[Translate Direction Distance Keep Name]] | Translates hybrid shapes by a direction and distance, preserving names |
 | [[Translate Direction Distance Keep Name And Structure]] | Translates all shapes in a geometric set by direction and distance, preserving names and structure |
 

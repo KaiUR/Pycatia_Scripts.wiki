@@ -15,6 +15,7 @@
 ---
 
 **[[Any Document Scripts]]**
+- [[Batch CATDrawing To PDF]]
 - [[Find And Select By Name]]
 - [[Hide Planes And Axis Systems]]
 - [[Rename Hybrid Shapes]]
@@ -29,9 +30,13 @@
 - [[Batch Isolate Geometric Set]]
 - [[Check Duplicate Names In Geometric Set]]
 - [[Copy Geometric Set To New Part]]
+- [[Create Construction Planes]]
 - [[Create ISM OSM STEP Files]]
+- [[Delete Deactivated Features]]
 - [[Export All Parameters To CSV]]
+- [[Export Curve Lengths Surface Areas To CSV]]
 - [[Export Geometric Set Structure To CSV]]
+- [[Export Mass CoG Inertia To CSV]]
 - [[Export Points Axis and Geo Set To CSV]]
 - [[Export Points Axis and Geo Set To XYZ]]
 - [[Export Points Geo Set To CSV]]
@@ -55,6 +60,9 @@
 - [[Rotate Angle Keep Name And Structure]]
 - [[Rotate Three Points Keep Name]]
 - [[Rotate Three Points Keep Name And Structure]]
+- [[Scale Keep Name]]
+- [[Scale Keep Name And Structure]]
+- [[Spline Through Points In Geometric Set]]
 - [[Translate Direction Distance Keep Name]]
 - [[Translate Direction Distance Keep Name And Structure]]
 
@@ -76,6 +84,9 @@
 ---
 
 **[[Product Document Scripts]]**
+- [[Batch Instance Name Equal Part Number]]
+- [[BOM Export To CSV]]
+- [[Export Assembly As STEP]]
 - [[Save Child Parts To STEP]]
 
 ---

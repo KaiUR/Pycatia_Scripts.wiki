@@ -1,7 +1,7 @@
 # Find And Select By Name
 
 **File:** `Any_Document_Scripts/Find_And_Select_By_Name.py`  
-**Version:** 1.1  
+**Version:** 1.2  
 **Document Type:** Part, Product, or Process
 
 ---
@@ -37,3 +37,4 @@ Prompts the user to enter a search string, then finds and selects all elements a
 - The search is case-insensitive and matches any element whose name **contains** the search string, not just exact matches
 - The search covers all element types across the entire document, not just hybrid shapes
 - If nothing is found the result dialog says so and the selection is cleared
+- After selecting all matches the spec tree is automatically centered on the first result

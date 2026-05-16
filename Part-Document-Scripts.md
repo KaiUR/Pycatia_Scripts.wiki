@@ -4,6 +4,8 @@ Scripts in this category require an open CATPart document. They will not work on
 
 | Script | Description |
 |---|---|
+| [[Axis To Axis Keep History]] | Moves hybrid shapes from one axis system to another, preserving names and parametric history |
+| [[Axis To Axis Keep History And Structure]] | Axis-to-axis transformation on all shapes in a geometric set, preserving names, structure and parametric history |
 | [[Axis To Axis Keep Name]] | Moves hybrid shapes from one axis system to another, preserving names |
 | [[Axis To Axis Keep Name And Structure]] | Axis-to-axis transformation on all shapes in a geometric set, preserving names and structure |
 | [[Batch Isolate Geometric Set]] | Isolates every element in a geometric set as a datum in one operation |
@@ -31,17 +33,27 @@ Scripts in this category require an open CATPart document. They will not work on
 | [[Measure Curve With 3 Points As Circle Keep Con]] | Same as above but keeps the construction geometry |
 | [[Measure Radius Surface]] | Measures the radius of a surface by intersection and 3-point circle |
 | [[Measure Radius Surface Keep Con]] | Same as above but keeps the construction geometry |
+| [[Mirror Keep History]] | Mirrors hybrid shapes about a plane, preserving names and parametric history |
+| [[Mirror Keep History And Structure]] | Mirrors all shapes in a geometric set about a plane, preserving names, structure and parametric history |
 | [[Mirror Keep Name]] | Mirrors hybrid shapes about a plane, preserving names |
 | [[Mirror Keep Name And Structure]] | Mirrors all shapes in a geometric set about a plane, preserving names and structure |
 | [[Publish Hybrid Shapes In Geometric Set]] | Publishes all hybrid shapes in a selected geometric set |
 | [[Reorder Geometric Set Alphabetically]] | Sorts all elements inside a geometric set alphabetically by name |
+| [[Rotate Angle Keep History]] | Rotates hybrid shapes by an angle around an axis, preserving names and parametric history |
+| [[Rotate Angle Keep History And Structure]] | Rotates all shapes in a geometric set by an angle, preserving names, structure and parametric history |
 | [[Rotate Angle Keep Name]] | Rotates hybrid shapes by an angle around an axis, preserving names |
 | [[Rotate Angle Keep Name And Structure]] | Rotates all shapes in a geometric set by an angle, preserving names and structure |
+| [[Rotate Three Points Keep History]] | Rotates hybrid shapes using three points definition, preserving names and parametric history |
+| [[Rotate Three Points Keep History And Structure]] | Rotates all shapes in a geometric set using three points, preserving names, structure and parametric history |
 | [[Rotate Three Points Keep Name]] | Rotates hybrid shapes using three points definition, preserving names |
 | [[Rotate Three Points Keep Name And Structure]] | Rotates all shapes in a geometric set using three points, preserving names and structure |
+| [[Scale Keep History]] | Scales hybrid shapes about a centre point by a ratio, preserving names and parametric history |
+| [[Scale Keep History And Structure]] | Scales all shapes in a geometric set about a centre point by a ratio, preserving names, structure and parametric history |
 | [[Scale Keep Name]] | Scales hybrid shapes about a centre point by a ratio, preserving names |
 | [[Scale Keep Name And Structure]] | Scales all shapes in a geometric set about a centre point by a ratio, preserving names and structure |
 | [[Spline Through Points In Geometric Set]] | Creates a spline through all points in a selected geometric set |
+| [[Translate Direction Distance Keep History]] | Translates hybrid shapes by a direction and distance, preserving names and parametric history |
+| [[Translate Direction Distance Keep History And Structure]] | Translates all shapes in a geometric set by direction and distance, preserving names, structure and parametric history |
 | [[Translate Direction Distance Keep Name]] | Translates hybrid shapes by a direction and distance, preserving names |
 | [[Translate Direction Distance Keep Name And Structure]] | Translates all shapes in a geometric set by direction and distance, preserving names and structure |
 

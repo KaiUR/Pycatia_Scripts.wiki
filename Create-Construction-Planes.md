@@ -1,7 +1,7 @@
 # Create Construction Planes
 
 **File:** `Part_Document_Scripts/Create_Construction_Planes.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---

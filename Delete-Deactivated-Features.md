@@ -1,7 +1,7 @@
 # Delete Deactivated Features
 
 **File:** `Part_Document_Scripts/Delete_Deactivated_Features.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---

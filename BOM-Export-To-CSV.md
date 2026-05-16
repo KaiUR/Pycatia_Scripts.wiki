@@ -1,7 +1,7 @@
 # BOM Export To CSV
 
 **File:** `Product_Document_Scripts/BOM_Export_To_CSV.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Product
 
 ---

@@ -1,7 +1,7 @@
 # Spline Through Points In Geometric Set
 
 **File:** `Part_Document_Scripts/Spline_Through_Points_In_Geometric_Set.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---

@@ -1,7 +1,7 @@
 # Export Curve Lengths Surface Areas To CSV
 
 **File:** `Part_Document_Scripts/Export_Curve_Lengths_Surface_Areas_To_CSV.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---

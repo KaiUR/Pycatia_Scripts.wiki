@@ -1,7 +1,7 @@
 # Export Mass CoG Inertia To CSV
 
 **File:** `Part_Document_Scripts/Export_Mass_CoG_Inertia_To_CSV.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part
 
 ---

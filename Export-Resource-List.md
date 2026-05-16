@@ -1,6 +1,6 @@
 # Export Resource List
 
-**File:** `Process_Document_Scripts/Export_ResourceListy.py`  
+**File:** `Process_Document_Scripts/Export_ResourceList.py`  
 **Version:** 1.0  
 **Document Type:** CATProcess
 

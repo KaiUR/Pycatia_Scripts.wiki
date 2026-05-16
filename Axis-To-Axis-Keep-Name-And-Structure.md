@@ -1,7 +1,7 @@
 # Axis To Axis Keep Name And Structure
 
 **File:** `Part_Document_Scripts/Axis_To_Axis_Keep_Name_And_Structure.py`  
-**Version:** 1.1  
+**Version:** 1.2  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---
@@ -54,4 +54,5 @@ A child geometric set named after the source is created inside the in-work objec
 
 - All results are datums — no parametric link to source geometry
 - The source geometric set is not modified
+- The selected geometric set must not be the current in-work object — the script will exit with an error if this is the case
 - For transforming individual selected shapes rather than a whole set use [[Axis To Axis Keep Name]]

@@ -1,7 +1,7 @@
 # Rotate Three Points Keep Name And Structure
 
 **File:** `Part_Document_Scripts/Rotate_Three_Points_Keep_Name_And_Structure.py`  
-**Version:** 1.1  
+**Version:** 1.2  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---
@@ -56,5 +56,6 @@ A child geometric set named after the source is created inside the in-work objec
 - The rotation angle is implicitly defined by the angle between the center→start and center→end vectors
 - All results are datums — no parametric link to source geometry
 - The source geometric set is not modified
+- The selected geometric set must not be the current in-work object — the script will exit with an error if this is the case
 - For rotating individual selected shapes rather than a whole set use [[Rotate Three Points Keep Name]]
 - For rotation defined by an explicit angle use [[Rotate Angle Keep Name And Structure]]

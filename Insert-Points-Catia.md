@@ -1,14 +1,14 @@
 # Insert Points Catia
 
 **File:** `Part_Document_Scripts/Insert_Points_Catia.py`  
-**Version:** 1.1  
+**Version:** 1.2  
 **Document Type:** Part
 
 ---
 
 ## Description
 
-Imports points from a text or CSV file into CATIA as explicit (datum) points in a new geometric set. This script does not support point names — all points are created with default CATIA names. See [[Insert Points Catia With Names]] if you need named points.
+Imports points from a text or CSV file into CATIA as datum points in a new geometric set. This script does not support point names — all points are created with default CATIA names. See [[Insert Points Catia With Names]] if you need named points.
 
 ---
 
@@ -54,6 +54,6 @@ Imports points from a text or CSV file into CATIA as explicit (datum) points in 
 
 ## Notes
 
-- Points are created as parametric (non-datum) points — isolate them manually if needed
+- Points are created as isolated datums — no parametric link to the coordinate values
 - There is no error correction beyond skipping short lines — ensure your file is clean before importing
 - For points with names use [[Insert Points Catia With Names]]

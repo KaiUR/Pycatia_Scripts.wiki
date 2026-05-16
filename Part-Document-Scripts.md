@@ -24,8 +24,10 @@ Scripts in this category require an open CATPart document. They will not work on
 | [[Export Points Geo Set To XYZ]] | Exports points from a geometric set to XYZ relative to the absolute axis |
 | [[Extract Boundary Curves]] | Extracts boundary edges of a selected surface as datum curves |
 | [[IGES Export Curve Axis]] | Exports curves as IGES after moving them to the absolute axis |
-| [[Insert Points Catia]] | Imports points from a TXT or CSV file into CATIA |
-| [[Insert Points Catia With Names]] | Imports named points from a TXT or CSV file into CATIA |
+| [[Insert Points Catia]] | Imports points from a file into CATIA as datums |
+| [[Insert Points Catia Keep History]] | Imports points from a file into CATIA, preserving parametric history | Imports points from a TXT or CSV file into CATIA |
+| [[Insert Points Catia With Names]] | Imports named points from a file into CATIA as datums |
+| [[Insert Points Catia With Names Keep History]] | Imports named points from a file into CATIA, preserving parametric history | Imports named points from a TXT or CSV file into CATIA |
 | [[Join Explicit No Connect]] | Joins surfaces or curves without checking for connexity |
 | [[Join Explicit No Connect Curve]] | Joins curves without checking for connexity |
 | [[Join Explicit No Connect Surface]] | Joins surfaces without checking for connexity |

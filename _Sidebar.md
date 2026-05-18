@@ -56,6 +56,7 @@
 - [[Measure Curve With 3 Points As Circle Keep Con]]
 - [[Measure Radius Surface]]
 - [[Measure Radius Surface Keep Con]]
+- [[Measure Radius Surface Keep Con Auto Edge]]
 - [[Mirror Keep History]]
 - [[Mirror Keep History And Structure]]
 - [[Mirror Keep Name]]

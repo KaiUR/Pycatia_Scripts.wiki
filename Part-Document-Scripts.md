@@ -35,6 +35,7 @@ Scripts in this category require an open CATPart document. They will not work on
 | [[Measure Curve With 3 Points As Circle Keep Con]] | Same as above but keeps the construction geometry |
 | [[Measure Radius Surface]] | Measures the radius of a surface by intersection and 3-point circle |
 | [[Measure Radius Surface Keep Con]] | Same as above but keeps the construction geometry |
+| [[Measure Radius Surface Keep Con Auto Edge]] | Measures the radius of all border edges of a surface automatically, keeping construction geometry |
 | [[Mirror Keep History]] | Mirrors hybrid shapes about a plane, preserving names and parametric history |
 | [[Mirror Keep History And Structure]] | Mirrors all shapes in a geometric set about a plane, preserving names, structure and parametric history |
 | [[Mirror Keep Name]] | Mirrors hybrid shapes about a plane, preserving names |

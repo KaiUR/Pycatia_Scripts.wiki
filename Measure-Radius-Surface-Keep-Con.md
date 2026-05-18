@@ -1,7 +1,7 @@
 # Measure Radius Surface — Keep Construction
 
 **File:** `Part_Document_Scripts/Measure_Radius_Surface_Keep_Con.py`  
-**Version:** 1.3  
+**Version:** 1.4  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---

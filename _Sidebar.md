@@ -16,6 +16,7 @@
 
 **[[Any Document Scripts]]**
 - [[Batch CATDrawing To PDF]]
+- [[Copy Name and Colour]]
 - [[Find And Select By Name]]
 - [[Hide Planes And Axis Systems]]
 - [[Rename Hybrid Shapes]]

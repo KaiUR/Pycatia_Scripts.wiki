@@ -5,6 +5,7 @@ Scripts in this category work on any open CATIA document — Part, Product, or P
 | Script | Description |
 |---|---|
 | [[Batch CATDrawing To PDF]] | Exports all CATDrawing files in a selected folder to PDF |
+| [[Copy Name and Colour]] | Copies the name, colour, line weight and line type from one element to a selection of elements |
 | [[Find And Select By Name]] | Find and select all hybrid shapes whose names contain a search string |
 | [[Hide Planes And Axis Systems]] | Hides all planes and axis systems in the active document |
 | [[Rename Hybrid Shapes]] | Renames multiple selected hybrid shapes in one go |

@@ -10,6 +10,8 @@ Scripts in this category work on any open CATIA document — Part, Product, or P
 | [[Hide Planes And Axis Systems]] | Hides all planes and axis systems in the active document |
 | [[Rename Hybrid Shapes]] | Renames multiple selected hybrid shapes in one go |
 | [[Replace Name Hybrid Shapes]] | Find and replace text in the names of selected hybrid shapes |
+| [[Reset Visual Properties]] | Reset colour, line weight, line type and opacity of selected elements to CATIA defaults |
+| [[Swap Names]] | Swap the names of two selected elements |
 | [[Toggle Show Hide Geometric Set]] | Toggle the visibility of all contents and children inside a selected geometric set |
 
 ---

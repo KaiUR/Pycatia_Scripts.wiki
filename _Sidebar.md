@@ -21,6 +21,8 @@
 - [[Hide Planes And Axis Systems]]
 - [[Rename Hybrid Shapes]]
 - [[Replace Name Hybrid Shapes]]
+- [[Reset Visual Properties]]
+- [[Swap Names]]
 - [[Toggle Show Hide Geometric Set]]
 
 ---
@@ -32,6 +34,7 @@
 - [[Axis To Axis Keep Name And Structure]]
 - [[Batch Isolate Geometric Set]]
 - [[Check Duplicate Names In Geometric Set]]
+- [[Colour Code By Geometric Set]]
 - [[Copy Geometric Set To New Part]]
 - [[Create Construction Planes]]
 - [[Create ISM OSM STEP Files]]
@@ -53,6 +56,8 @@
 - [[Join Explicit No Connect]]
 - [[Join Explicit No Connect Curve]]
 - [[Join Explicit No Connect Surface]]
+- [[List Properties To CSV]]
+- [[Match Properties In Geometric Set]]
 - [[Measure Curve With 3 Points As Circle]]
 - [[Measure Curve With 3 Points As Circle Keep Con]]
 - [[Measure Radius Surface]]
@@ -76,6 +81,7 @@
 - [[Scale Keep History And Structure]]
 - [[Scale Keep Name]]
 - [[Scale Keep Name And Structure]]
+- [[Select By Colour]]
 - [[Spline Through Points In Geometric Set]]
 - [[Translate Direction Distance Keep History]]
 - [[Translate Direction Distance Keep History And Structure]]

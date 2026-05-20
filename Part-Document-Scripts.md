@@ -10,6 +10,7 @@ Scripts in this category require an open CATPart document. They will not work on
 | [[Axis To Axis Keep Name And Structure]] | Axis-to-axis transformation on all shapes in a geometric set, preserving names and structure |
 | [[Batch Isolate Geometric Set]] | Isolates every element in a geometric set as a datum in one operation |
 | [[Check Duplicate Names In Geometric Set]] | Scans a geometric set and reports any elements that share a name |
+| [[Colour Code By Geometric Set]] | Assigns a unique colour from an HSV palette to every shape in each child geometric set |
 | [[Copy Geometric Set To New Part]] | Copies a selected geometric set and all its contents into a new blank CATPart |
 | [[Create Construction Planes]] | Creates a series of evenly spaced offset planes from a reference plane |
 | [[Create ISM OSM STEP Files]] | Creates two STEP files from ISM and OSM surfaces |
@@ -31,6 +32,8 @@ Scripts in this category require an open CATPart document. They will not work on
 | [[Join Explicit No Connect]] | Joins surfaces or curves without checking for connexity |
 | [[Join Explicit No Connect Curve]] | Joins curves without checking for connexity |
 | [[Join Explicit No Connect Surface]] | Joins surfaces without checking for connexity |
+| [[List Properties To CSV]] | Exports name, type, colour, line weight, line type and opacity for all shapes in a geometric set to CSV |
+| [[Match Properties In Geometric Set]] | Applies the visual properties of a source element to all shapes in a selected geometric set |
 | [[Measure Curve With 3 Points As Circle]] | Measures the radius of a curve by fitting a 3-point circle |
 | [[Measure Curve With 3 Points As Circle Keep Con]] | Same as above but keeps the construction geometry |
 | [[Measure Radius Surface]] | Measures the radius of a surface by intersection and 3-point circle |
@@ -54,6 +57,7 @@ Scripts in this category require an open CATPart document. They will not work on
 | [[Scale Keep History And Structure]] | Scales all shapes in a geometric set about a centre point by a ratio, preserving names, structure and parametric history |
 | [[Scale Keep Name]] | Scales hybrid shapes about a centre point by a ratio, preserving names |
 | [[Scale Keep Name And Structure]] | Scales all shapes in a geometric set about a centre point by a ratio, preserving names and structure |
+| [[Select By Colour]] | Selects all shapes in a geometric set whose colour matches a chosen source element |
 | [[Spline Through Points In Geometric Set]] | Creates a spline through all points in a selected geometric set |
 | [[Translate Direction Distance Keep History]] | Translates hybrid shapes by a direction and distance, preserving names and parametric history |
 | [[Translate Direction Distance Keep History And Structure]] | Translates all shapes in a geometric set by direction and distance, preserving names, structure and parametric history |

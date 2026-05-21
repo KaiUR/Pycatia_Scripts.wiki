@@ -15,15 +15,20 @@
 ---
 
 **[[Any Document Scripts]]**
+- [[Batch CATDrawing To DXF]]
 - [[Batch CATDrawing To PDF]]
 - [[Copy Name and Colour]]
+- [[Export Drawing Dimensions To CSV]]
+- [[Export Properties To CSV]]
 - [[Find And Select By Name]]
 - [[Hide Planes And Axis Systems]]
 - [[Rename Hybrid Shapes]]
 - [[Replace Name Hybrid Shapes]]
 - [[Reset Visual Properties]]
+- [[Screenshot White Background]]
 - [[Swap Names]]
 - [[Toggle Show Hide Geometric Set]]
+- [[Update Title Block From Properties]]
 
 ---
 
@@ -34,11 +39,14 @@
 - [[Axis To Axis Keep Name And Structure]]
 - [[Batch Isolate Geometric Set]]
 - [[Check Duplicate Names In Geometric Set]]
+- [[Check Open Bodies]]
 - [[Colour Code By Geometric Set]]
 - [[Copy Geometric Set To New Part]]
+- [[Copy Parameters Between Parts]]
 - [[Create Construction Planes]]
 - [[Create ISM OSM STEP Files]]
 - [[Delete Deactivated Features]]
+- [[Export 3D Annotations To CSV]]
 - [[Export All Parameters To CSV]]
 - [[Export Curve Lengths Surface Areas To CSV]]
 - [[Export Geometric Set Structure To CSV]]
@@ -47,6 +55,7 @@
 - [[Export Points Axis and Geo Set To XYZ]]
 - [[Export Points Geo Set To CSV]]
 - [[Export Points Geo Set To XYZ]]
+- [[Export Holes To CSV]]
 - [[Extract Boundary Curves]]
 - [[IGES Export Curve Axis]]
 - [[Insert Points Catia]]
@@ -92,6 +101,7 @@
 
 **[[Shape Generation Scripts]]**
 - [[Involute Gear Generator]]
+- [[Spring Generator]]
 
 ---
 
@@ -107,8 +117,13 @@
 
 **[[Product Document Scripts]]**
 - [[Batch Instance Name Equal Part Number]]
+- [[Batch Rename Instances]]
 - [[BOM Export To CSV]]
+- [[BOM Export With Materials]]
+- [[Check Missing Files]]
+- [[Clash Detection Export]]
 - [[Export Assembly As STEP]]
+- [[Export Component Positions To CSV]]
 - [[Save Child Parts To STEP]]
 
 ---

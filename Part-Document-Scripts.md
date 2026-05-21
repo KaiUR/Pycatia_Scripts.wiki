@@ -10,12 +10,16 @@ Scripts in this category require an open CATPart document. They will not work on
 | [[Axis To Axis Keep Name And Structure]] | Axis-to-axis transformation on all shapes in a geometric set, preserving names and structure |
 | [[Batch Isolate Geometric Set]] | Isolates every element in a geometric set as a datum in one operation |
 | [[Check Duplicate Names In Geometric Set]] | Scans a geometric set and reports any elements that share a name |
+| [[Check Open Bodies]] | Checks all solid bodies in the active part for open (zero-volume) geometry |
+| [[Copy Parameters Between Parts]] | Copies selected parameters from one open CATPart to another via a GUI dialog |
 | [[Colour Code By Geometric Set]] | Assigns a unique colour from an HSV palette to every shape in each child geometric set |
 | [[Copy Geometric Set To New Part]] | Copies a selected geometric set and all its contents into a new blank CATPart |
 | [[Create Construction Planes]] | Creates a series of evenly spaced offset planes from a reference plane |
 | [[Create ISM OSM STEP Files]] | Creates two STEP files from ISM and OSM surfaces |
 | [[Delete Deactivated Features]] | Deletes all deactivated hybrid shapes inside a selected geometric set |
+| [[Export 3D Annotations To CSV]] | Exports all FTA 3D annotations from the active part to CSV |
 | [[Export All Parameters To CSV]] | Exports all parameters from the active part to CSV |
+| [[Export Holes To CSV]] | Exports all holes with type, diameter, depth, thread, and position to CSV |
 | [[Export Curve Lengths Surface Areas To CSV]] | Exports curve lengths (mm) and surface areas (mm²) from a geometric set to CSV |
 | [[Export Geometric Set Structure To CSV]] | Exports the full geometric set tree and its contents to CSV |
 | [[Export Mass CoG Inertia To CSV]] | Exports mass, centre of gravity and inertia tensor from solid bodies to CSV |

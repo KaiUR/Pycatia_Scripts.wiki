@@ -53,4 +53,4 @@ CSV file: `<ProductName>_BOM_Materials.csv`
 - If no material is applied the Material column shows `N/A`
 - If mass cannot be calculated the Mass_kg column shows `N/A`
 - The assembly is activated to terminal nodes and set to Design Mode before reading, to ensure all data is accessible
-- This script extends [[product-document/BOM Export To CSV]] with material and mass columns
+- This script extends [BOM Export To CSV](product-document/BOM-Export-To-CSV) with material and mass columns

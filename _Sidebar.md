@@ -29,10 +29,15 @@
 ---
 
 **[[Drawing Document Scripts]]**
+- [[Add Border And Title Block]]
+- [[Add Border And Title Block With Values]]
 - [[Batch CATDrawing To DXF]]
 - [[Batch CATDrawing To PDF]]
+- [[Create Drawing Border And Title Block]]
+- [[Create Drawing Border And Title Block With Values]]
 - [[Export Drawing Dimensions To CSV]]
 - [[Update Title Block From Properties]]
+- [[Update Title Block Headings]]
 
 ---
 

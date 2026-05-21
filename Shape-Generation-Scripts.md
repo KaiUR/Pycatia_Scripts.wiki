@@ -4,8 +4,8 @@ Scripts in this category generate geometry programmatically from user-defined pa
 
 | Script | Description |
 |---|---|
-| [[Involute Gear Generator]] | Generates a fully parametric involute spur gear |
-| [[Spring Generator]] | Generates a parametric helical spring solid from wire diameter, coil diameter, free length, and coil count |
+| [[shape-generation/Involute Gear Generator]] | Generates a fully parametric involute spur gear |
+| [[shape-generation/Spring Generator]] | Generates a parametric helical spring solid from wire diameter, coil diameter, free length, and coil count |
 
 ---
 

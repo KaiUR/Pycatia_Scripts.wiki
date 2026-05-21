@@ -15,10 +15,7 @@
 ---
 
 **[[Any Document Scripts]]**
-- [[Batch CATDrawing To DXF]]
-- [[Batch CATDrawing To PDF]]
 - [[Copy Name and Colour]]
-- [[Export Drawing Dimensions To CSV]]
 - [[Export Properties To CSV]]
 - [[Find And Select By Name]]
 - [[Hide Planes And Axis Systems]]
@@ -28,6 +25,13 @@
 - [[Screenshot White Background]]
 - [[Swap Names]]
 - [[Toggle Show Hide Geometric Set]]
+
+---
+
+**[[Drawing Document Scripts]]**
+- [[Batch CATDrawing To DXF]]
+- [[Batch CATDrawing To PDF]]
+- [[Export Drawing Dimensions To CSV]]
 - [[Update Title Block From Properties]]
 
 ---

@@ -1,6 +1,6 @@
 # Export Drawing Dimensions To CSV
 
-**File:** `Any_Document_Scripts/Export_Drawing_Dimensions_To_CSV.py`  
+**File:** `Drawing_Document_Scripts/Export_Drawing_Dimensions_To_CSV.py`  
 **Version:** 1.0  
 **Document Type:** Drawing (CATDrawing)
 

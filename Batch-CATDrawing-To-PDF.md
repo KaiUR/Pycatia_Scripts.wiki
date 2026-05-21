@@ -1,6 +1,6 @@
 # Batch CATDrawing To PDF
 
-**File:** `Any_Document_Scripts/Batch_CATDrawing_To_PDF.py`  
+**File:** `Drawing_Document_Scripts/Batch_CATDrawing_To_PDF.py`  
 **Version:** 1.1  
 **Document Type:** Any (no specific open document required)
 

@@ -1,6 +1,6 @@
 # Batch CATDrawing To DXF
 
-**File:** `Any_Document_Scripts/Batch_CATDrawing_To_DXF.py`  
+**File:** `Drawing_Document_Scripts/Batch_CATDrawing_To_DXF.py`  
 **Version:** 1.0  
 **Document Type:** Any (no specific open document required)
 

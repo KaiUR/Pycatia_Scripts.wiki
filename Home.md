@@ -1,6 +1,6 @@
 # Pycatia Scripts Wiki
 
-Welcome to the documentation for the Pycatia Scripts collection. These scripts automate common tasks in CATIA V5 using the [pycatia](https://pypi.org/project/pycatia/) Python library.
+Welcome to the documentation for the Pycatia Scripts collection. These scripts automate common tasks in CATIA V5 using the [pycatia](https://github.com/evereux/pycatia) ([PyPI](https://pypi.org/project/pycatia/)) Python library.
 
 ---
 

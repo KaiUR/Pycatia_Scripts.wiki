@@ -12,7 +12,7 @@ Generates a parametric helical compression spring solid directly in CATIA from u
 
 **Open ends:** A GSD helix is created as the sweep path. A circular wire cross-section sketch is placed on a plane normal to the helix at its start point and swept along the helix using a Part Design Rib to produce the solid.
 
-**Closed ends:** Three helices are joined (bottom dead coil, active body, top dead coil). The solid is built entirely in GSD: a tubular surface is created with `HybridShapeSweepCircle` (mode: centre curve + radius), flat end caps are filled with `HybridShapeFill`, all three surfaces are joined, and the closed surface is converted to a solid with `CloseSurface`. The Rib is not used for closed ends.
+**Closed ends:** Three helices are joined (bottom dead coil, active body, top dead coil). The solid is built entirely in GSD: a tubular surface is created with `HybridShapeSweepExplicit` (profile circle swept along the joined spine), flat end caps are filled with `HybridShapeFill`, all three surfaces are joined, and the closed surface is converted to a solid with `CloseSurface`. The Rib is not used for closed ends.
 
 ---
 
@@ -65,7 +65,7 @@ When **Closed Ends** is ticked, the spring is built from three joined helices:
 The three helices are joined into a single spine curve (`Helix_Join`). Free length includes both dead coils. The start point of each segment is calculated so that all three helices connect without gaps.
 
 The solid is then built using the GSD surface workflow:
-1. `HybridShapeSweepExplicit` sweeps the bottom end cap circle along the joined spine (smooth option enabled to handle the pitch discontinuities at the dead-coil joints)
+1. `HybridShapeSweepExplicit` sweeps the bottom end cap circle along the joined spine (smooth option disabled)
 2. Two `HybridShapeFill` features cap the open ends — each boundary circle lies in a plane perpendicular to the spine at the respective endpoint
 3. The tube and both caps are joined into a closed surface
 4. `CloseSurface` converts the surface to a solid

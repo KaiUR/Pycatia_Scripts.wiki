@@ -10,6 +10,8 @@ Ready-to-use starting points for writing new scripts. Templates live in `setup/t
 |---|---|---|---|---|
 | `any_document_basic.py` | Any | No | No | No |
 | `any_document_dialog.py` | Any | Yes | No | No |
+| `drawing_document_basic.py` | CATDrawing | No | No | No |
+| `drawing_document_dialog.py` | CATDrawing | Yes | No | No |
 | `part_document_basic.py` | CATPart | No | No | No |
 | `part_document_dialog.py` | CATPart | Yes | No | No |
 | `part_document_dialog_persistence.py` | CATPart | Yes | Yes | No |
@@ -111,3 +113,5 @@ See these scripts for complete real-world implementations of each pattern:
 | Part — basic | [[Batch Isolate Geometric Set]] |
 | Product — basic | [[Save Child Parts To STEP]] |
 | Any — dialog | [[Find And Select By Name]] |
+| Drawing — basic | [[Add Border And Title Block]] |
+| Drawing — dialog | [[Update Title Block From Properties]] |

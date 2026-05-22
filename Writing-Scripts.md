@@ -10,13 +10,14 @@ Scripts must be placed in a subfolder — the subfolder name becomes the tab nam
 
 ```
 Any_Document_Scripts\
+Drawing_Document_Scripts\
 Part_Document_Scripts\
 Process_Document_Scripts\
 Product_Document_Scripts\
 Shape_Generation_Scripts\
 ```
 
-The `setup\` folder is reserved for `requirements.txt` and is never shown as a tab.
+The `setup\` folder is reserved for `requirements.txt` and `templates\` and is never shown as a tab.
 
 ---
 
@@ -29,7 +30,7 @@ Every script must begin with a structured metadata header. CatiaMenuWin32 reads 
     -----------------------------------------------------------------------------------------------------------------------
     Script name:    Your_Script_Name.py
     Version:        1.0
-    Code:           Python3.10.4, Pycatia 0.8.3
+    Code:           Python3.10.4, Pycatia 0.9.6
     Release:        V5R32
     Purpose:        One line summary shown on the script button.
     Author:         Your Name
@@ -161,6 +162,7 @@ def _bring_to_front(window):
     our_tid = ctypes.windll.kernel32.GetCurrentThreadId()
     if fg_tid != our_tid:
         u32.AttachThreadInput(fg_tid, our_tid, True)
+    u32.SetWindowLongW(hwnd, -20, u32.GetWindowLongW(hwnd, -20) | 0x0008)
     u32.BringWindowToTop(hwnd)
     u32.SetForegroundWindow(hwnd)
     if fg_tid != our_tid:

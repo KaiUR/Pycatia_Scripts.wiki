@@ -75,6 +75,7 @@ Scripts that require an open CATPart document.
 | [[Copy Parameters Between Parts]] | Copies selected parameters from one open CATPart to another via a GUI dialog |
 | [[Create Construction Planes]] | Creates a series of evenly spaced offset planes from a reference plane |
 | [[Create ISM OSM STEP Files]] | Creates two STEP files from ISM and OSM surfaces |
+| [[Create Spline From Coordinates]] | Creates a GSD point set and spline from X Y (or X Y Z) coordinates loaded from a file or pasted into the dialog |
 | [[Delete Deactivated Features]] | Deletes all deactivated hybrid shapes inside a selected geometric set |
 | [[Export 3D Annotations To CSV]] | Exports all FTA 3D annotations from the active part to CSV |
 | [[Export All Parameters To CSV]] | Exports all parameters from the active part to CSV |
@@ -130,11 +131,13 @@ Scripts that require an open CATPart document.
 ---
 
 ### [[Shape Generation Scripts]]
-Scripts that generate geometry from mathematical definitions.
+Scripts that generate geometry from mathematical definitions or user-supplied coordinates.
 
 | Script | Description |
 |---|---|
+| [[Custom Coordinate Airfoil Generator]] | Generates a GSD point set and spline from user-supplied X Y (or X Y Z) coordinates loaded from a file or pasted into the dialog |
 | [[Involute Gear Generator]] | Generates a fully parametric involute spur gear |
+| [[NACA 4 Digit Airfoil Generator]] | Generates a NACA 4-digit series airfoil as a GSD point set and closed spline at a user-defined chord length and resolution |
 | [[Spring Generator]] | Generates a parametric helical spring solid from user-defined parameters |
 
 ---

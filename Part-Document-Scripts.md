@@ -16,6 +16,7 @@ Scripts in this category require an open CATPart document. They will not work on
 | [[Copy Geometric Set To New Part]] | Copies a selected geometric set and all its contents into a new blank CATPart |
 | [[Create Construction Planes]] | Creates a series of evenly spaced offset planes from a reference plane |
 | [[Create ISM OSM STEP Files]] | Creates two STEP files from ISM and OSM surfaces |
+| [[Create Spline From Coordinates]] | Creates a GSD point set and spline from X Y (or X Y Z) coordinates loaded from a file or pasted into the dialog |
 | [[Delete Deactivated Features]] | Deletes all deactivated hybrid shapes inside a selected geometric set |
 | [[Export 3D Annotations To CSV]] | Exports all FTA 3D annotations from the active part to CSV |
 | [[Export All Parameters To CSV]] | Exports all parameters from the active part to CSV |

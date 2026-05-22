@@ -53,6 +53,7 @@
 - [[Copy Geometric Set To New Part]]
 - [[Copy Parameters Between Parts]]
 - [[Create Construction Planes]]
+- [[Create Spline From Coordinates]]
 - [[Create ISM OSM STEP Files]]
 - [[Delete Deactivated Features]]
 - [[Export 3D Annotations To CSV]]
@@ -109,7 +110,9 @@
 ---
 
 **[[Shape Generation Scripts]]**
+- [[Custom Coordinate Airfoil Generator]]
 - [[Involute Gear Generator]]
+- [[NACA 4 Digit Airfoil Generator]]
 - [[Spring Generator]]
 
 ---

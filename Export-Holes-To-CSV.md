@@ -1,14 +1,14 @@
 # Export Holes To CSV
 
 **File:** `Part_Document_Scripts/Export_Holes_To_CSV.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part
 
 ---
 
 ## Description
 
-Searches the active CATPart for all Hole features using the CATIA internal search, then exports their properties and spatial positions to a CSV file. Position is determined using the SPA (Space Analysis) centre of gravity of each hole volume.
+Searches the active CATPart for all Hole features using the CATIA internal search (`CATPrtSearch.Hole,all`), then exports their properties and spatial positions to a CSV file. Position is the anchor point of the hole on the entry face, read via the pycatia `Hole.get_origin()` method.
 
 ---
 
@@ -38,19 +38,20 @@ CSV file: `<PartName>_Holes.csv`
 |---|---|
 | Name | Hole feature name |
 | Body | Parent body name |
-| Type | Hole type (Simple, Tapered, Counterbored, Countersunk, Counterdrilled) |
+| Type | Hole type derived from `CatHoleType` enum (e.g. Simple, Counterbored, Countersunk, Counterdrilled, Tapered) |
 | Diameter_mm | Nominal diameter |
-| Depth_mm | Depth value (blank for through holes) |
+| Depth_mm | Depth value, or `Through` for through holes |
 | Thread | Thread description if threaded, else blank |
-| CoG_X_mm | X position of hole volume centre of gravity |
-| CoG_Y_mm | Y position |
-| CoG_Z_mm | Z position |
+| Origin_X_mm | X coordinate of the hole anchor point on the entry face |
+| Origin_Y_mm | Y coordinate |
+| Origin_Z_mm | Z coordinate |
 
 ---
 
 ## Notes
 
-- Position is the centre of gravity of the hole volume, not the entry face centroid
-- Thread description is read from the hole's ThreadDescription property; blank if the hole is not threaded
+- Position is the hole anchor point on the entry face (from `Hole.get_origin()`), not the volume centre of gravity
+- Depth is read from `Hole.bottom_limit.dimension`; through holes (`catTrimmedHoleBottom`) are written as `Through`
+- Thread description is read from `hole.hole_thread_description`; blank if not threaded
 - Holes inside suppressed bodies may not be found by the search
-- The script uses the SPA workbench for position; this requires the part to be up to date
+- No SPA licence is required — position is read directly from the hole geometry

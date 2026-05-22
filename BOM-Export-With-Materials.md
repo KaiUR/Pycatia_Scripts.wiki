@@ -1,7 +1,7 @@
 # BOM Export With Materials
 
 **File:** `Product_Document_Scripts/BOM_Export_With_Materials.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Product
 
 ---
@@ -42,14 +42,15 @@ CSV file: `<ProductName>_BOM_Materials.csv`
 | Description | Component definition/description |
 | Nomenclature | Component nomenclature field |
 | Mass_kg | Calculated mass in kilograms |
-| Material | Applied material name |
+| Material | Applied material name with source label: `<Name> (Part)` if set on the part, `<Name> (Body)` if set on the main body, or `N/A` |
 | File Name | Component file name |
 
 ---
 
 ## Notes
 
-- Mass and material require a material to be applied to the CATPart body in CATIA
+- Mass and material require a material to be applied to the CATPart in CATIA
+- Material is read via the `MaterialManager` interface: part-level material is checked first, then the main body; the source is shown as `(Part)` or `(Body)`
 - If no material is applied the Material column shows `N/A`
 - If mass cannot be calculated the Mass_kg column shows `N/A`
 - The assembly is activated to terminal nodes and set to Design Mode before reading, to ensure all data is accessible

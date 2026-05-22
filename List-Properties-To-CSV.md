@@ -1,7 +1,7 @@
 # List Properties To CSV
 
 **File:** `Part_Document_Scripts/List_Properties_To_CSV.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part
 
 ---
@@ -40,7 +40,7 @@ The CSV is saved next to the CATPart. If the document has not been saved, the fi
 |---|---|
 | Geometric Set | Full path of the containing set (e.g. `Surfaces/ISM`) |
 | Name | Shape name |
-| Type | Point, Curve, Line, Circle, or Surface |
+| Type | Geometry type name from `GeometricalFeatureType` enum (e.g. Point, Curve, Line, Circle, Surface, Plane, Solid_Volume) |
 | R / G / B | Real colour components (0–255), or `N/A` if undefined |
 | Line Weight | Human-readable weight (e.g. `1.0mm`), or `N/A` if undefined |
 | Line Type | Human-readable type (e.g. `Solid`, `Dashed`), or `N/A` if undefined |
@@ -80,5 +80,6 @@ The CSV is saved next to the CATPart. If the document has not been saved, the fi
 
 ## Notes
 
+- Geometry type is resolved using the `GeometricalFeatureType` enum; unknown values are written as `Unknown(<int>)`
 - Properties with status `catVisPropertyUnDefined` (e.g. line weight on a point) are written as `N/A`
 - The output filename follows the pattern `<PartName>_<SetName>_Properties.csv`

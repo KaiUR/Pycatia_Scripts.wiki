@@ -1,7 +1,7 @@
 # Export Drawing Dimensions To CSV
 
 **File:** `Drawing_Document_Scripts/Export_Drawing_Dimensions_To_CSV.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Drawing (CATDrawing)
 
 ---
@@ -46,17 +46,32 @@ CSV file: `<DrawingName>_Dimensions.csv`
 
 ## Dimension Types
 
-| Type | Label |
+Labels are derived directly from the `CatDimType` enum (`pycatia.enumeration.enums`). The full set of recognised values:
+
+| `CatDimType` member | Label in CSV |
 |---|---|
-| Distance | `Distance` |
-| Angle | `Angle` |
-| Radius | `Radius` |
-| Diameter | `Diameter` |
-| Length | `Length` |
-| ChamferAngle | `Chamfer Angle` |
-| ChamferLength | `Chamfer Length` |
-| ChamferLengthLength | `Chamfer Length/Length` |
-| Other | `Type <n>` |
+| `catDimDistance` (0) | `Distance` |
+| `catDimDistanceOffset` (1) | `Distance Offset` |
+| `catDimLength` (2) | `Length` |
+| `catDimLengthCurvilinear` (3) | `Length Curvilinear` |
+| `catDimAngle` (4) | `Angle` |
+| `catDimRadius` (5) | `Radius` |
+| `catDimRadiusTangent` (6) | `Radius Tangent` |
+| `catDimRadiusCylinder` (7) | `Radius Cylinder` |
+| `catDimRadiusEdge` (8) | `Radius Edge` |
+| `catDimDiameter` (9) | `Diameter` |
+| `catDimDiameterTangent` (10) | `Diameter Tangent` |
+| `catDimDiameterCylinder` (11) | `Diameter Cylinder` |
+| `catDimDiameterEdge` (12) | `Diameter Edge` |
+| `catDimDiameterCone` (13) | `Diameter Cone` |
+| `catDimChamfer` (14) | `Chamfer` |
+| `catDimSlope` (15) | `Slope` |
+| `catDimLengthCircular` (16) | `Length Circular` |
+| `catDimRadiusFillet` (17) | `Radius Fillet` |
+| `catDimDiameterTorus` (18) | `Diameter Torus` |
+| `catDimRadiusTorus` (19) | `Radius Torus` |
+| `catDimDistanceMin` (20) | `Distance Min` |
+| Unknown | `Type <n>` |
 
 ---
 

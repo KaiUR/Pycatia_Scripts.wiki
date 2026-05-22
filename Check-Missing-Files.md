@@ -1,14 +1,14 @@
 # Check Missing Files
 
 **File:** `Product_Document_Scripts/Check_Missing_Files.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Product
 
 ---
 
 ## Description
 
-Recursively traverses the active CATProduct assembly tree and checks whether the file referenced by each component instance actually exists on disk. Components whose files cannot be found are listed with their full assembly path and last known file location. A CSV is saved only if missing or unresolved references are found.
+Recursively traverses the active CATProduct assembly tree and checks whether the file referenced by each component instance actually exists on disk. Results are shown in a wx dialog. If missing or unresolved references are found, a CSV is also saved next to the CATProduct.
 
 ---
 
@@ -18,6 +18,7 @@ Recursively traverses the active CATProduct assembly tree and checks whether the
 |---|---|
 | Python | >= 3.10 |
 | pycatia | >= 0.8.3 |
+| wxPython | Required |
 | Open document | Product |
 
 ---
@@ -26,22 +27,25 @@ Recursively traverses the active CATProduct assembly tree and checks whether the
 
 1. Open a CATProduct in CATIA
 2. Run the script
-3. Results are printed to the console
-4. If missing or unresolved references are found, a CSV is also saved next to the CATProduct
+3. If all references are resolved, a confirmation dialog appears
+4. If issues are found, a results dialog lists the problem components and a CSV is saved
 
 ---
 
-## Console Output
+## Dialog Output
+
+When issues are found, a scrollable results dialog shows a table of MISSING and UNRESOLVED components, along with a summary line and the CSV save path. When all references are OK, a simple confirmation message is shown instead.
 
 ```
- Checked 12 component reference(s)
+Checked 12 reference(s):  10 OK  |  1 Missing  |  1 Unresolved
+--------------------------------------------------------------------------------
 
-  Instance                            Status       File
-  ----------------------------------- ------------ --------------------------------------------------
-  Bracket_L                           MISSING      D:\Parts\Bracket_L.CATPart
-  Seal_Ring                           UNRESOLVED   Seal_Ring.CATPart
+  Instance                       Status       File
+  ------------------------------ ------------ --------------------------------------------------
+  Bracket_L                      MISSING      D:\Parts\Bracket_L.CATPart
+  Seal_Ring                      UNRESOLVED   Seal_Ring.CATPart
 
- Summary: 10 OK  |  1 Missing  |  1 Unresolved
+CSV saved to: D:\Assembly\Assembly_MissingFiles.csv
 ```
 
 ---
@@ -72,5 +76,5 @@ CSV file: `<ProductName>_MissingFiles.csv`
 ## Notes
 
 - OK components are not written to the CSV — only MISSING and UNRESOLVED entries
-- If all references are resolved, no CSV is created and a confirmation message is printed
+- If all references are resolved, no CSV is created and a confirmation dialog is shown
 - UNRESOLVED typically means the product was opened without resolving all links, or the component was never saved

@@ -1,7 +1,7 @@
 # Batch Rename Instances
 
 **File:** `Product_Document_Scripts/Batch_Rename_Instances.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Product
 
 ---

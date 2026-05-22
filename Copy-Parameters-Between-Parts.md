@@ -1,7 +1,7 @@
 # Copy Parameters Between Parts
 
 **File:** `Part_Document_Scripts/Copy_Parameters_Between_Parts.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part
 
 ---

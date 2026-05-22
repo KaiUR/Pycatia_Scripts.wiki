@@ -1,14 +1,14 @@
 # Export 3D Annotations To CSV
 
 **File:** `Part_Document_Scripts/Export_3D_Annotations_To_CSV.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part
 
 ---
 
 ## Description
 
-Exports all FTA (Functional Tolerancing and Annotation) 3D annotations from the active CATPart to a CSV file. The script accesses the AnnotationSets collection via COM and iterates every annotation in each set, recording its name, type, and text content. If no FTA annotations are present, the script exits cleanly without creating a file.
+Exports all FTA (Functional Tolerancing and Annotation) 3D annotations from the active CATPart to a CSV file. The script uses the pycatia `Annotation` wrapper to iterate every annotation in each annotation set, recording its name, type string, and text content. If no FTA annotations are present, the script exits cleanly without creating a file.
 
 ---
 
@@ -39,7 +39,7 @@ CSV file: `<PartName>_3D_Annotations.csv`
 |---|---|
 | Annotation Set | Name of the annotation set |
 | Name | Annotation object name |
-| Type | COM type string of the annotation object |
+| Type | FTA type string returned by the pycatia `Annotation.type` property (e.g. `FTA_Text`, `FTA_Flatness`, `FTA_Dimension`) |
 | Text | Text content of the annotation |
 
 ---

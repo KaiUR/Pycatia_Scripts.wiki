@@ -54,7 +54,7 @@ C:\Users\YourName\Downloads\STL_Export_MyProduct\
 
 ## Notes
 
-- The product is put into **Design Mode** before export to ensure all parts are fully loaded
-- All terminal nodes (leaf parts) in the product structure are activated before export
-- Only files ending in `.CATPart` in the current CATIA document collection are exported
+- Each CATPart is opened as a **standalone document** before export and closed afterward — parts loaded via a product are in visualization mode and produce empty exports if not re-opened this way
+- Focus is returned to the original CATProduct when all exports are complete
+- The product is put into **Design Mode** and all terminal nodes are activated before the export loop begins
 - The export folder is created automatically if it does not exist

@@ -141,6 +141,7 @@
 ---
 
 **[[Utility Scripts]]**
+- [[Configure CATIA Version Settings]]
 - [[Kill CATIA Processes]]
 
 ---

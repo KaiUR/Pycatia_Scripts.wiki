@@ -178,6 +178,7 @@ Standalone utilities for managing the CATIA environment — no open document req
 
 | Script | Description |
 |---|---|
+| [[Configure CATIA Version Settings]] | Configure per-version settings paths and window titles for all installed CATIA V5 versions |
 | [[Kill CATIA Processes]] | Force-closes all running CATIA processes to clear stale COM registrations |
 
 ---

@@ -4,6 +4,7 @@ Scripts in this category are standalone utilities that do not require an open CA
 
 | Script | Description |
 |---|---|
+| [[Configure CATIA Version Settings]] | Configure per-version settings paths and window titles for all installed CATIA V5 versions |
 | [[Kill CATIA Processes]] | Force-closes all running CATIA processes to clear stale COM registrations |
 
 ---

@@ -173,6 +173,15 @@ Scripts that require an open CATProduct document.
 
 ---
 
+### [[Utility Scripts]]
+Standalone utilities for managing the CATIA environment — no open document required.
+
+| Script | Description |
+|---|---|
+| [[Kill CATIA Processes]] | Force-closes all running CATIA processes to clear stale COM registrations |
+
+---
+
 ## Contributing
 
 - [[Writing Scripts]] — folder structure, header format, naming, persistent data pattern, and dialog conventions

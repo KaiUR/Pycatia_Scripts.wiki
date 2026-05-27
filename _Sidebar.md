@@ -137,6 +137,7 @@
 - [[Export Assembly As STEP]]
 - [[Export Component Positions To CSV]]
 - [[Save Child Parts To STEP]]
+- [[Save Child Parts To STL]]
 
 ---
 

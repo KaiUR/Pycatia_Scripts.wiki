@@ -54,6 +54,7 @@ Scripts that work on CATDrawing documents.
 | [[Create Drawing Border And Title Block]] | Creates a new CATDrawing with an ISO 5457 border and ISO 7200-style title block for A0–A4 paper sizes |
 | [[Create Drawing Border And Title Block With Values]] | Creates a new CATDrawing with an ISO 5457 border and title block, with a dialog to enter field values |
 | [[Export Drawing Dimensions To CSV]] | Exports all dimensions from the active CATDrawing to CSV |
+| [[Update All Drawing Views]] | Forces an update of all views across all sheets in the active drawing document |
 | [[Update Title Block From Properties]] | Maps document properties to drawing title block text fields via a GUI dialog |
 
 ---
@@ -83,10 +84,12 @@ Scripts that require an open CATPart document.
 | [[Export Geometric Set Structure To CSV]] | Exports the full geometric set tree and its contents to CSV |
 | [[Export Holes To CSV]] | Exports all holes with type, diameter, depth, thread, and position to CSV |
 | [[Export Mass CoG Inertia To CSV]] | Exports mass, centre of gravity and inertia tensor from all solid bodies to CSV |
+| [[Export Parameter Dependencies To CSV]] | Exports all parameters with their formula dependencies to a CSV file |
 | [[Export Points Axis and Geo Set To CSV]] | Exports points from a geometric set to CSV relative to a selected axis |
 | [[Export Points Axis and Geo Set To XYZ]] | Exports points from a geometric set to XYZ relative to a selected axis |
 | [[Export Points Geo Set To CSV]] | Exports points from a geometric set to CSV relative to the absolute axis |
 | [[Export Points Geo Set To XYZ]] | Exports points from a geometric set to XYZ relative to the absolute axis |
+| [[Export Sketch Constraints To CSV]] | Exports all sketch constraints and dimensions from the active part to a CSV file |
 | [[Extract Boundary Curves]] | Extracts boundary edges of a selected surface as datum curves |
 | [[IGES Export Curve Axis]] | Exports curves as IGES after moving them to the absolute axis |
 | [[Insert Points Catia]] | Imports points from a TXT or CSV file into CATIA |

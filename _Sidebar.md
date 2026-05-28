@@ -36,6 +36,7 @@
 - [[Create Drawing Border And Title Block]]
 - [[Create Drawing Border And Title Block With Values]]
 - [[Export Drawing Dimensions To CSV]]
+- [[Update All Drawing Views]]
 - [[Update Title Block From Properties]]
 - [[Update Title Block Headings]]
 
@@ -62,10 +63,12 @@
 - [[Export Geometric Set Structure To CSV]]
 - [[Export Holes To CSV]]
 - [[Export Mass CoG Inertia To CSV]]
+- [[Export Parameter Dependencies To CSV]]
 - [[Export Points Axis and Geo Set To CSV]]
 - [[Export Points Axis and Geo Set To XYZ]]
 - [[Export Points Geo Set To CSV]]
 - [[Export Points Geo Set To XYZ]]
+- [[Export Sketch Constraints To CSV]]
 - [[Extract Boundary Curves]]
 - [[IGES Export Curve Axis]]
 - [[Insert Points Catia]]
@@ -142,8 +145,14 @@
 ---
 
 **[[Utility Scripts]]**
+- [[Backup CATIA Settings]]
+- [[Clear CATIA Temp Files]]
 - [[Configure CATIA Version Settings]]
 - [[Kill CATIA Processes]]
+- [[Open CATIA Settings Folder]]
+- [[Reset CATIA Settings]]
+- [[Restore CATIA Settings]]
+- [[Set CATIA Environment Variable]]
 - [[Toggle CATIA No Start Document]]
 
 ---

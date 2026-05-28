@@ -181,8 +181,14 @@ Standalone utilities for managing the CATIA environment — no open document req
 
 | Script | Description |
 |---|---|
+| [[Backup CATIA Settings]] | Zip up the CATSettings folder for selected CATIA V5 versions to a chosen backup location |
+| [[Clear CATIA Temp Files]] | Delete accumulated files from CATTemp and CATReport folders for selected CATIA V5 versions |
 | [[Configure CATIA Version Settings]] | Configure per-version settings paths and window titles for all installed CATIA V5 versions |
 | [[Kill CATIA Processes]] | Force-closes all running CATIA processes to clear stale COM registrations |
+| [[Open CATIA Settings Folder]] | Open the CATSettings folder for a selected CATIA V5 version in Windows Explorer |
+| [[Reset CATIA Settings]] | Delete the CATSettings folder for selected CATIA V5 versions to force a clean defaults reset |
+| [[Restore CATIA Settings]] | Restore a CATSettings folder from a zip backup created by Backup_CATIA_Settings.py |
+| [[Set CATIA Environment Variable]] | Add or update any key=value entry in CATIA V5 environment files for selected versions |
 | [[Toggle CATIA No Start Document]] | Add or remove CATNoStartDocument=yes in CATIA V5 environment files to control blank document on startup |
 
 ---

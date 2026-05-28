@@ -1,7 +1,7 @@
 # Export Process Table Parameters
 
 **File:** `Process_Document_Scripts/Export_Process_Table_Parameters.py`  
-**Version:** 1.2  
+**Version:** 1.3  
 **Document Type:** CATProcess
 
 ---
@@ -45,6 +45,7 @@ An Excel file `Process_Table.xlsx` with one worksheet per Part Operation. Each w
 |---|---|
 | Program Name | Name of the manufacturing program |
 | Description | Program description (blank if default) |
+| Operation | Activity type (e.g. Sweep, PencilTrace, ContourDriven) |
 | Tool | Tool name from the tool change |
 | Stepover | Maximum distance parameter |
 | MC Tolerance | Machining tolerance |

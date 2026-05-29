@@ -183,7 +183,6 @@ Standalone utilities for managing the CATIA environment — no open document req
 |---|---|
 | [[Backup CATIA Settings]] | Zip up the CATSettings folder for selected CATIA V5 versions to a chosen backup location |
 | [[Clear CATIA Temp Files]] | Delete accumulated files from CATTemp and CATReport folders for selected CATIA V5 versions |
-| [[Downgrade CATIA File Version]] | Patch .CATPart, .CATProduct, .CATProcess and .CATDrawing files to open in an older CATIA V5 release |
 | [[Configure CATIA Version Settings]] | Configure per-version settings paths and window titles for all installed CATIA V5 versions |
 | [[Kill CATIA Processes]] | Force-closes all running CATIA processes to clear stale COM registrations |
 | [[Open CATIA Settings Folder]] | Open the CATSettings folder for a selected CATIA V5 version in Windows Explorer |

@@ -114,8 +114,14 @@
 
 **[[Shape Generation Scripts]]**
 - [[Custom Coordinate Airfoil Generator]]
+- [[Ellipse Generator]]
 - [[Involute Gear Generator]]
 - [[NACA 4 Digit Airfoil Generator]]
+- [[NACA 5 Digit Airfoil Generator]]
+- [[Plot 2D Function]]
+- [[Plot 3D Parametric Curve]]
+- [[Regular Polygon Generator]]
+- [[Sine Wave Curve Generator]]
 - [[Spring Generator]]
 
 ---

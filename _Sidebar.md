@@ -152,6 +152,7 @@
 
 **[[Utility Scripts]]**
 - [[Backup CATIA Settings]]
+- [[Clear Script Settings]]
 - [[Clear CATIA Temp Files]]
 - [[Configure CATIA Version Settings]]
 - [[Kill CATIA Processes]]

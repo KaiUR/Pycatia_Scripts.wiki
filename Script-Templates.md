@@ -8,18 +8,18 @@ Ready-to-use starting points for writing new scripts. Templates live in `setup/t
 
 | Template | Document | GUI dialog | Saves settings | Progress bar |
 |---|---|---|---|---|
-| `any_document_basic.py` | Any | No | No | No |
-| `any_document_dialog.py` | Any | Yes | No | No |
-| `drawing_document_basic.py` | CATDrawing | No | No | No |
-| `drawing_document_dialog.py` | CATDrawing | Yes | No | No |
-| `part_document_basic.py` | CATPart | No | No | No |
-| `part_document_dialog.py` | CATPart | Yes | No | No |
-| `part_document_dialog_persistence.py` | CATPart | Yes | Yes | No |
-| `part_document_dialog_persistence_progress.py` | CATPart | Yes | Yes | Yes |
-| `process_document_basic.py` | CATProcess | No | No | No |
-| `process_document_dialog.py` | CATProcess | Yes | No | No |
-| `process_document_dialog_persistence.py` | CATProcess | Yes | Yes | No |
-| `product_document_basic.py` | CATProduct | No | No | No |
+| [any_document_basic.py](https://github.com/KaiUR/Pycatia_Scripts/blob/main/setup/templates/any_document_basic.py) | Any | No | No | No |
+| [any_document_dialog.py](https://github.com/KaiUR/Pycatia_Scripts/blob/main/setup/templates/any_document_dialog.py) | Any | Yes | No | No |
+| [drawing_document_basic.py](https://github.com/KaiUR/Pycatia_Scripts/blob/main/setup/templates/drawing_document_basic.py) | CATDrawing | No | No | No |
+| [drawing_document_dialog.py](https://github.com/KaiUR/Pycatia_Scripts/blob/main/setup/templates/drawing_document_dialog.py) | CATDrawing | Yes | No | No |
+| [part_document_basic.py](https://github.com/KaiUR/Pycatia_Scripts/blob/main/setup/templates/part_document_basic.py) | CATPart | No | No | No |
+| [part_document_dialog.py](https://github.com/KaiUR/Pycatia_Scripts/blob/main/setup/templates/part_document_dialog.py) | CATPart | Yes | No | No |
+| [part_document_dialog_persistence.py](https://github.com/KaiUR/Pycatia_Scripts/blob/main/setup/templates/part_document_dialog_persistence.py) | CATPart | Yes | Yes | No |
+| [part_document_dialog_persistence_progress.py](https://github.com/KaiUR/Pycatia_Scripts/blob/main/setup/templates/part_document_dialog_persistence_progress.py) | CATPart | Yes | Yes | Yes |
+| [process_document_basic.py](https://github.com/KaiUR/Pycatia_Scripts/blob/main/setup/templates/process_document_basic.py) | CATProcess | No | No | No |
+| [process_document_dialog.py](https://github.com/KaiUR/Pycatia_Scripts/blob/main/setup/templates/process_document_dialog.py) | CATProcess | Yes | No | No |
+| [process_document_dialog_persistence.py](https://github.com/KaiUR/Pycatia_Scripts/blob/main/setup/templates/process_document_dialog_persistence.py) | CATProcess | Yes | Yes | No |
+| [product_document_basic.py](https://github.com/KaiUR/Pycatia_Scripts/blob/main/setup/templates/product_document_basic.py) | CATProduct | No | No | No |
 
 **When to use each variant:**
 - **Basic** — script runs silently with no user input (e.g. hide all planes, batch export)

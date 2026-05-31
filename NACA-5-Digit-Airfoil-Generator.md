@@ -8,7 +8,7 @@
 
 ## Description
 
-Generates a NACA 5-digit series airfoil profile in the active CATPart using GSD geometry. The user specifies a NACA designation (e.g. `23012`), chord length, point resolution, and output plane. Supports the five standard non-reflexed (Q=0) camber line configurations (P = 1–5). Cosine spacing is used to cluster points near the leading and trailing edges where surface curvature is highest.
+Generates a NACA 5-digit series airfoil profile in the active CATPart using GSD geometry. The user specifies a NACA designation (e.g. `23012`), chord length, point resolution, and output plane. Supports both standard non-reflexed (Q=0) and reflexed (Q=1) camber line configurations for P = 1–5. Cosine spacing is used to cluster points near the leading and trailing edges where surface curvature is highest.
 
 The script creates a geometric set containing:
 - A **Points** sub-set with all upper and lower surface points

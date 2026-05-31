@@ -56,10 +56,10 @@ The 5-digit designation has the form **L P Q T T**:
 |---|---|---|
 | L (1st) | Design lift coefficient digit. Design CL = L × 3/20 | `2` = CL 0.3 |
 | P (2nd) | Position of max camber. Max camber at P/20 × chord. Range: 1–5 | `3` = 15% chord |
-| Q (3rd) | Camber line type. Must be `0` (standard non-reflexed). Q=1 not supported. | `0` |
+| Q (3rd) | Camber line type. `0` = standard non-reflexed. `1` = reflexed (zero pitching moment). | `0` or `1` |
 | TT (4th+5th) | Maximum thickness as % of chord | `12` = 12% thick |
 
-Supported P values and their camber positions:
+Supported P values and their camber positions (Q=0 and Q=1 share the same P digit meanings):
 
 | P digit | Max camber position |
 |---|---|
@@ -73,6 +73,7 @@ Common examples:
 - `23012` → CL 0.3, max camber at 15%, 12% thick (classic transport wing section)
 - `23015` → CL 0.3, max camber at 15%, 15% thick
 - `24012` → CL 0.3, max camber at 20%, 12% thick
+- `23112` → CL 0.3, max camber at 15%, 12% thick, reflexed camber line (zero Cm)
 
 ---
 
@@ -123,5 +124,6 @@ The next time the script runs, your last-used values are pre-filled in the dialo
 
 - The leading edge is placed at the origin; the trailing edge is at (chord, 0, 0) for XY and XZ planes
 - Cosine spacing: 50 points per side gives very smooth geometry; use 20–30 for lightweight models, 100+ for CFD/analysis work
-- Only Q=0 (standard non-reflexed) camber lines are supported; Q=1 (reflexed) will be rejected
+- Both Q=0 (standard) and Q=1 (reflexed) camber lines are supported; any other Q digit will be rejected
+- Reflexed (Q=1) camber lines are designed for zero pitching moment; they produce a characteristic S-curve near the trailing edge
 - The geometric set name encodes the NACA code and chord length for easy identification

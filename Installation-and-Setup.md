@@ -1,6 +1,51 @@
 # Installation and Setup
 
-## 1. Install Python
+## 1. Get the Scripts
+
+Choose one of the following methods to get the scripts onto your machine.
+
+---
+
+### Option A — Clone with Git (recommended)
+
+If you have [Git](https://git-scm.com/) installed, open a terminal in the folder where you want the scripts and run:
+
+```
+git clone https://github.com/KaiUR/Pycatia_Scripts.git
+```
+
+This creates a `Pycatia_Scripts` folder containing all scripts. You can update to the latest version at any time by running `git pull` inside that folder.
+
+---
+
+### Option B — GitHub Desktop
+
+1. Install [GitHub Desktop](https://desktop.github.com/)
+2. Go to **File → Clone repository → URL**
+3. Enter `https://github.com/KaiUR/Pycatia_Scripts` and choose a local path
+4. Click **Clone**
+
+To update later, open the repo in GitHub Desktop and click **Fetch origin** → **Pull**.
+
+---
+
+### Option C — Download as ZIP (no Git required)
+
+1. Go to [github.com/KaiUR/Pycatia_Scripts](https://github.com/KaiUR/Pycatia_Scripts)
+2. Click the green **Code** button → **Download ZIP**
+3. Extract the ZIP to a folder of your choice
+
+> **Note:** With this method you will need to re-download the ZIP manually to get updates.
+
+---
+
+### Option D — Download a single script
+
+If you only need one script, open it on GitHub, click the **Raw** button, then right-click → **Save as** to download just that file.
+
+---
+
+## 2. Install Python
 
 Download and install Python 3.10 or later from [python.org](https://www.python.org/downloads/).
 
@@ -8,25 +53,52 @@ During installation, make sure to check **"Add Python to PATH"**.
 
 ---
 
-## 2. Install Dependencies
+## 3. Install Dependencies
 
-Open a command prompt and run the setup script included in the repository:
+Open a command prompt in the scripts folder and run the included setup script:
 
 ```
 setup\setup.bat
 ```
 
-Or install from the included requirements file:
+Or install directly with pip:
 
 ```
 pip install -r setup\requirements.txt
 ```
 
-> **Note:** `wxPython` is only required for scripts that show dialogs. `xlsxwriter` is only required for `Export_Process_Table_Parameters.py`.
+> **Note:** `wxPython` is only required for scripts that show dialogs. `xlsxwriter` is only required for scripts that export to Excel.
 
 ---
 
-## 3. Configure CATIA V5
+## 4. Virtual Environment (optional)
+
+Using a virtual environment keeps the script dependencies isolated from your global Python installation. This is optional but recommended if you use Python for other projects.
+
+**Create and activate a virtual environment:**
+
+```
+python -m venv venv
+venv\Scripts\activate
+```
+
+Once activated, your terminal prompt will show `(venv)`. Install dependencies as normal:
+
+```
+pip install -r setup\requirements.txt
+```
+
+To deactivate the environment when you are done:
+
+```
+deactivate
+```
+
+> **Tip:** You will need to activate the virtual environment each time you open a new terminal before running scripts. If you use CatiaMenuWin32, point it at the Python executable inside `venv\Scripts\python.exe`.
+
+---
+
+## 5. Configure CATIA V5
 
 CATIA V5 must be running before any script is executed. The scripts connect to the active CATIA session automatically via the pycatia COM interface.
 
@@ -34,19 +106,18 @@ No special CATIA configuration is required beyond having a compatible document o
 
 ---
 
-## 4. Running a Script
+## 6. Running a Script
 
-Scripts run standalone — no special launcher is required. They can be run in several ways:
+Scripts run standalone — no launcher is required.
 
-**From the command line:**
+**From the terminal:**
 ```
 python path\to\script.py
 ```
 
-**From the CATIA Macro Manager:**
-1. In CATIA, go to **Tools → Macros → Macros...**
-2. Set the macro library path to your local copy of the scripts folder
-3. Select the script and click **Run**
+**By double-clicking in File Explorer:**
+
+Scripts can be run directly by double-clicking the `.py` file in File Explorer, provided Python is associated with `.py` files (it is by default if you checked "Add Python to PATH" during installation). CATIA must already be running before you double-click.
 
 **Using CatiaMenuWin32 (optional):**
 
@@ -56,18 +127,22 @@ python path\to\script.py
 
 ---
 
-## 5. Updating
+## 7. Updating
 
-To upgrade all dependencies to their latest versions, run the included update script:
+To upgrade all dependencies to their latest versions:
 
 ```
 setup\update.bat
 ```
 
-Or run pip directly against the requirements file:
+Or run pip directly:
 
 ```
 pip install -r setup\requirements.txt --upgrade
 ```
 
-The `--upgrade` flag tells pip to check for newer versions of each package and install them, even if the package is already installed. Without it, pip skips packages that are already present at any version.
+If you cloned or used GitHub Desktop, pull the latest scripts at the same time:
+
+```
+git pull
+```

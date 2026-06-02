@@ -6,6 +6,7 @@ Scripts in this category generate geometry programmatically from user-defined pa
 |---|---|
 | [[Custom Coordinate Airfoil Generator]] | Generates a GSD point set and spline from user-supplied X Y (or X Y Z) coordinates loaded from a file or pasted into the dialog |
 | [[Ellipse Generator]] | Generates an ellipse as a point set and closed GSD spline from semi-major and semi-minor axes |
+| [[Hole Size Test Plate Generator]] | Generates a rectangular test plate with a grid of through-holes of incrementally increasing diameter |
 | [[Involute Gear Generator]] | Generates a fully parametric involute spur gear |
 | [[NACA 4 Digit Airfoil Generator]] | Generates a NACA 4-digit series airfoil as a GSD point set and closed spline at a user-defined chord length and resolution |
 | [[NACA 5 Digit Airfoil Generator]] | Generates a NACA 5-digit series airfoil as a GSD point set and closed spline at a user-defined chord length and resolution |

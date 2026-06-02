@@ -115,6 +115,7 @@
 **[[Shape Generation Scripts]]**
 - [[Custom Coordinate Airfoil Generator]]
 - [[Ellipse Generator]]
+- [[Hole Size Test Plate Generator]]
 - [[Involute Gear Generator]]
 - [[NACA 4 Digit Airfoil Generator]]
 - [[NACA 5 Digit Airfoil Generator]]

@@ -1,7 +1,7 @@
 # Involute Gear Generator
 
 **File:** `Shape_Generation_Scripts/Involute_Gear_Generator_Mathamatical.py`  
-**Version:** 1.2  
+**Version:** 1.4  
 **Document Type:** Part
 
 ---

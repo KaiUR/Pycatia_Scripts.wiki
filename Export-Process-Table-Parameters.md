@@ -1,7 +1,7 @@
 # Export Process Table Parameters
 
 **File:** `Process_Document_Scripts/Export_Process_Table_Parameters.py`  
-**Version:** 1.3  
+**Version:** 1.4  
 **Document Type:** CATProcess
 
 ---

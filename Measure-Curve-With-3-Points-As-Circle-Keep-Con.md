@@ -1,7 +1,7 @@
 # Measure Curve With 3 Points As Circle — Keep Construction
 
 **File:** `Part_Document_Scripts/Measure_Curve_With_3_PTS_AS_CIRCLE_Keep_Con.py`  
-**Version:** 1.6  
+**Version:** 1.7  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---

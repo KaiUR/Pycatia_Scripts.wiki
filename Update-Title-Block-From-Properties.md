@@ -1,7 +1,7 @@
 # Update Title Block From Properties
 
 **File:** `Drawing_Document_Scripts/Update_Title_Block_From_Properties.py`  
-**Version:** 1.1  
+**Version:** 1.2  
 **Document Type:** Drawing (CATDrawing) with an associated Part or Product
 
 ---

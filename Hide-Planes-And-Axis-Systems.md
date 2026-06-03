@@ -1,7 +1,7 @@
 # Hide Planes And Axis Systems
 
 **File:** `Any_Document_Scripts/Hide_Planes_And_Axis_Systems.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part, Product, or Process
 
 ---

@@ -1,7 +1,7 @@
 # Save Child Parts To STEP
 
 **File:** `Product_Document_Scripts/Save_Child_Parts_To_STEP.py`  
-**Version:** 1.1  
+**Version:** 1.2  
 **Document Type:** CATProduct
 
 ---

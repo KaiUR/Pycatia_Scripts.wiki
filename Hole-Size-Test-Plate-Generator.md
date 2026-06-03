@@ -1,7 +1,7 @@
 # Hole Size Test Plate Generator
 
 **File:** `Shape_Generation_Scripts/Hole_Size_Test_Plate_Generator.py`  
-**Version:** 1.1  
+**Version:** 1.2  
 **Document Type:** Part
 
 ---

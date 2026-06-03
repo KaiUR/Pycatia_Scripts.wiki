@@ -1,7 +1,7 @@
 # Insert Points Catia Keep History
 
 **File:** `Part_Document_Scripts/Insert_Points_Catia_Keep_History.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part
 
 ---

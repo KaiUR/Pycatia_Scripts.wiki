@@ -1,7 +1,7 @@
 # Insert Points Catia With Names
 
 **File:** `Part_Document_Scripts/Insert_Points_Catia_With_Names.py`  
-**Version:** 1.2  
+**Version:** 1.3  
 **Document Type:** Part
 
 ---

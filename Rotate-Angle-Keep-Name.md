@@ -1,7 +1,7 @@
 # Rotate Angle Keep Name
 
 **File:** `Part_Document_Scripts/Rotate_Angle_Keep_Name.py`  
-**Version:** 1.1  
+**Version:** 1.2  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---

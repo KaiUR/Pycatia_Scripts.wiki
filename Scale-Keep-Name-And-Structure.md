@@ -1,7 +1,7 @@
 # Scale Keep Name And Structure
 
 **File:** `Part_Document_Scripts/Scale_Keep_Name_And_Structure.py`  
-**Version:** 1.1  
+**Version:** 1.2  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---

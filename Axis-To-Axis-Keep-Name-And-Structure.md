@@ -1,7 +1,7 @@
 # Axis To Axis Keep Name And Structure
 
 **File:** `Part_Document_Scripts/Axis_To_Axis_Keep_Name_And_Structure.py`  
-**Version:** 1.2  
+**Version:** 1.3  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---

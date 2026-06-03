@@ -1,7 +1,7 @@
 # Save Child Parts To STL
 
 **File:** `Product_Document_Scripts/Save_Child_Parts_To_STL.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** CATProduct
 
 ---

@@ -1,7 +1,7 @@
 # Create Drawing Border And Title Block
 
 **File:** `Drawing_Document_Scripts/Create_Drawing_Border_And_Title_Block.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** None required (creates a new CATDrawing)
 
 ---

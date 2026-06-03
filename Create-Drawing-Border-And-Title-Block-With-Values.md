@@ -1,7 +1,7 @@
 # Create Drawing Border And Title Block With Values
 
 **File:** `Drawing_Document_Scripts/Create_Drawing_Border_And_Title_Block_With_Values.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** None required (creates a new CATDrawing)
 
 ---

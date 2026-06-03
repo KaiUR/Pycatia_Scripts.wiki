@@ -1,7 +1,7 @@
 # Create ISM OSM STEP Files
 
 **File:** `Part_Document_Scripts/Create_ISM_OSM_STEP_Files.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part
 
 ---

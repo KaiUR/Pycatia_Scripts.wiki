@@ -1,7 +1,7 @@
 # Measure Radius Surface
 
 **File:** `Part_Document_Scripts/Measure_Radius_Surface.py`  
-**Version:** 1.5  
+**Version:** 1.7  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---

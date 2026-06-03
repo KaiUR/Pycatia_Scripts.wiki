@@ -1,7 +1,7 @@
 # Measure Radius Surface — Keep Construction — Auto Edge
 
 **File:** `Part_Document_Scripts/Measure_Radius_Surface_Keep_Con_Auto_Edge.py`  
-**Version:** 1.2  
+**Version:** 1.4  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---

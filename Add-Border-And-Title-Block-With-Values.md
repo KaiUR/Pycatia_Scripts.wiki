@@ -1,7 +1,7 @@
 # Add Border And Title Block With Values
 
 **File:** `Drawing_Document_Scripts/Add_Border_And_Title_Block_With_Values.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** CATDrawing (must be active)
 
 ---

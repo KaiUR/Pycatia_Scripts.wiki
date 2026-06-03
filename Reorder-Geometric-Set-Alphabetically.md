@@ -1,7 +1,7 @@
 # Reorder Geometric Set Alphabetically
 
 **File:** `Part_Document_Scripts/Reorder_Geometric_Set_Alphabetically.py`  
-**Version:** 1.3  
+**Version:** 1.4  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---

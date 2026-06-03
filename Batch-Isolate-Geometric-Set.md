@@ -1,7 +1,7 @@
 # Batch Isolate Geometric Set
 
 **File:** `Part_Document_Scripts/Batch_Isolate_Geometric_Set.py`  
-**Version:** 1.1  
+**Version:** 1.2  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---

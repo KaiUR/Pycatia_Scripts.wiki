@@ -1,7 +1,7 @@
 # Translate Direction Distance Keep Name
 
 **File:** `Part_Document_Scripts/Translate_Direction_Distance_Keep_Name.py`  
-**Version:** 1.4  
+**Version:** 1.5  
 **Document Type:** Part (also works with Part inside Product or Process)
 
 ---

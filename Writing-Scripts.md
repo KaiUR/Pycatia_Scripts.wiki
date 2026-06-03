@@ -46,6 +46,10 @@ Every script must begin with a structured metadata header. CatiaMenuWin32 reads 
                     pycatia
                     Catia V5 running with an open part document.
     -----------------------------------------------------------------------------------------------------------------------
+
+    Change:
+
+    -----------------------------------------------------------------------------------------------------------------------
 '''
 ```
 
@@ -56,6 +60,7 @@ Every script must begin with a structured metadata header. CatiaMenuWin32 reads 
 - **Description** — full detail; continuation lines must be indented
 - **dependencies** — list all pip packages the script requires
 - **requirements** — describe the CATIA state needed (document type, open document, etc.)
+- **Change** — required change log; add one entry per version bump with the date and a short description of what changed
 
 ---
 

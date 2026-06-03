@@ -212,6 +212,44 @@ All Part Document templates already include `searchHybridBody` and `create_datum
 
 ---
 
+## Linting
+
+CI runs **[ruff](https://docs.astral.sh/ruff/)** on every push and pull request against `main`. Scripts must pass before merging.
+
+### Rules enforced
+
+| Category | What is checked |
+|---|---|
+| `E` — pycodestyle | Syntax errors, indentation, whitespace, statement structure |
+| `F` — pyflakes | Undefined names, unused imports, redefined variables |
+
+### What is ignored
+
+| Rule | Reason |
+|---|---|
+| `E501` | Line length — scripts use right-aligned inline comments; not enforced |
+| `E722` | Bare `except:` — intentional fallback in settings-loading blocks |
+
+### Common things that will fail
+
+| Rule | Example | Fix |
+|---|---|---|
+| F401 | `from pathlib import Path` — never used | Remove the import |
+| F821 | `x = left + 1` where variable was renamed | Check all references after renaming |
+| F841 | `app = wx.App(None)` — return value unused | Rename to `_app = wx.App(None)` |
+| E701 | `if name: datum.name = name` | Split to two lines |
+
+### Running locally
+
+```
+pip install ruff
+ruff check .
+```
+
+The `setup/` and `.github/` directories are excluded from all checks.
+
+---
+
 ## Contributing Scripts
 
 See [CONTRIBUTING.md](https://github.com/KaiUR/Pycatia_Scripts/blob/main/CONTRIBUTING.md) for full contribution guidelines including pull request process and code style.

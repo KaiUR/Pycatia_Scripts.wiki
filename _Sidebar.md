@@ -57,6 +57,7 @@
 - [[Create Spline From Coordinates]]
 - [[Create ISM OSM STEP Files]]
 - [[Delete Deactivated Features]]
+- [[Delete Hidden Elements In Geometric Set]]
 - [[Export 3D Annotations To CSV]]
 - [[Export All Parameters To CSV]]
 - [[Export Curve Lengths Surface Areas To CSV]]

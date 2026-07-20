@@ -1,7 +1,7 @@
 # Select By Colour
 
 **File:** `Part_Document_Scripts/Select_By_Colour.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part
 
 ---
@@ -19,7 +19,7 @@ Pairs naturally with [[Copy Name and Colour]] and [[Colour Code By Geometric Set
 | Requirement | Value |
 |---|---|
 | Python | >= 3.10 |
-| pycatia | >= 0.8.3 |
+| pycatia | >= 0.10.0 |
 | Open document | Part |
 
 ---

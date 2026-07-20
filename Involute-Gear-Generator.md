@@ -1,7 +1,7 @@
 # Involute Gear Generator
 
 **File:** `Shape_Generation_Scripts/Involute_Gear_Generator_Mathamatical.py`  
-**Version:** 1.4  
+**Version:** 1.6  
 **Document Type:** Part
 
 ---
@@ -17,7 +17,7 @@ Generates a fully parametric involute spur gear directly in CATIA from user-defi
 | Requirement | Value |
 |---|---|
 | Python | >= 3.10 |
-| pycatia | >= 0.8.3 |
+| pycatia | >= 0.10.0 |
 | wxPython | Required |
 | Open document | Part |
 | Hybrid Design Mode | Should be **off** (script handles this automatically) |

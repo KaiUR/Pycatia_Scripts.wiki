@@ -1,7 +1,7 @@
 # Hole Size Test Plate Generator
 
 **File:** `Shape_Generation_Scripts/Hole_Size_Test_Plate_Generator.py`  
-**Version:** 1.2  
+**Version:** 1.4  
 **Document Type:** Part
 
 ---
@@ -17,7 +17,7 @@ Generates a flat rectangular pad with a grid of through-holes of incrementally i
 | Requirement | Value |
 |---|---|
 | Python | >= 3.10 |
-| pycatia | >= 0.8.3 |
+| pycatia | >= 0.10.0 |
 | wxPython | Required |
 | Open document | Part |
 | Hybrid Design Mode | Should be **off** (script handles this automatically) |

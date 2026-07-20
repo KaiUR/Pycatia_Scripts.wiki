@@ -31,7 +31,7 @@ Every script must begin with a structured metadata header. CatiaMenuWin32 reads 
     -----------------------------------------------------------------------------------------------------------------------
     Script name:    Your_Script_Name.py
     Version:        1.0
-    Code:           Python3.10.4, Pycatia 0.9.6
+    Code:           Python3.10.4, Pycatia 0.10.0
     Release:        V5R32
     Purpose:        One line summary shown on the script button.
     Author:         Your Name
@@ -214,6 +214,60 @@ Included functions:
 | `get_path` | File input | Scripts with a file-picker dialog |
 
 All Part Document templates already include `searchHybridBody` and `create_datum`. See [[Common Functions]] for the full reference with signatures and usage examples.
+
+---
+
+## Using pycatia Enums
+
+Never hardcode raw integers for CATIA enum constants. Import the enum class from `pycatia.enumeration.enums` and use it by name — magic numbers are unreadable and break silently when a value changes.
+
+```python
+from pycatia.enumeration.enums import CatVisPropertyShow
+
+# Good
+selectionSet.vis_properties.set_show(CatVisPropertyShow.catVisPropertyNoShowAttr)
+
+# Bad
+selectionSet.vis_properties.set_show(1)
+```
+
+Always import from `pycatia.enumeration.enums`, not the `pycatia` top level. Both resolve, but a single consistent path keeps imports greppable:
+
+```python
+# Good
+from pycatia.enumeration.enums import CatHoleType, CatLimitMode
+
+# Avoid
+from pycatia import CatHoleType
+```
+
+The enum members are `IntEnum`, so they can be passed straight to any pycatia property or method that expects an `int` — a trailing `.value` is unnecessary.
+
+### Getters that return a tuple
+
+Several `VisPropertySet` getters return a **tuple** of `(status, value...)` rather than a bare value, matching the CATIA API where the status is the return value and the data is an out-parameter:
+
+| Method | Returns |
+|---|---|
+| `get_show()` | `(status, show)` |
+| `get_real_color()` | `(status, r, g, b)` |
+| `get_real_width()` | `(status, width_index)` |
+| `get_real_line_type()` | `(status, line_type_index)` |
+| `get_real_opacity()` | `(status, opacity)` |
+
+> **Note:** `get_show()` changed to a tuple in pycatia **0.9.3**. Code written against earlier versions that compares the result directly to an integer will silently stop working — the comparison never matches, so the script takes the wrong branch without raising an error.
+
+Index `[0]` for the status and check it against `CatVisPropertyStatus` before trusting the value:
+
+```python
+from pycatia.enumeration.enums import CatVisPropertyShow, CatVisPropertyStatus
+
+status, show = vis_properties.get_show()
+
+if status == CatVisPropertyStatus.catVisPropertyDefined:
+    if show == CatVisPropertyShow.catVisPropertyShowAttr:
+        ...                                                     # Element is visible
+```
 
 ---
 

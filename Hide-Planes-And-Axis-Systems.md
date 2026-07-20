@@ -1,7 +1,7 @@
 # Hide Planes And Axis Systems
 
 **File:** `Any_Document_Scripts/Hide_Planes_And_Axis_Systems.py`  
-**Version:** 1.1  
+**Version:** 1.2  
 **Document Type:** Part, Product, or Process
 
 ---
@@ -17,7 +17,7 @@ Hides all planes and axis systems in the active CATIA document in one click. Sea
 | Requirement | Value |
 |---|---|
 | Python | >= 3.10 |
-| pycatia | >= 0.8.3 |
+| pycatia | >= 0.10.0 |
 | wxPython | Not required |
 | Open document | Part, Product, or Process |
 

@@ -1,7 +1,7 @@
 # Export Sketch Constraints To CSV
 
 **File:** `Part_Document_Scripts/Export_Sketch_Constraints_To_CSV.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** Part
 
 ---
@@ -19,7 +19,7 @@ Dimensional constraint types (Distance, Length, Angle, Radius, etc.) include the
 | Requirement | Value |
 |---|---|
 | Python | >= 3.10 |
-| pycatia | >= 0.8.3 |
+| pycatia | >= 0.10.0 |
 | wxPython | Not required |
 | Open document | Part |
 

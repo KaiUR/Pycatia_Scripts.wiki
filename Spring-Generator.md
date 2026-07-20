@@ -1,7 +1,7 @@
 # Spring Generator
 
 **File:** `Shape_Generation_Scripts/Spring_Generator.py`  
-**Version:** 1.1  
+**Version:** 1.3  
 **Document Type:** Part
 
 ---
@@ -21,7 +21,7 @@ Generates a parametric helical compression spring solid directly in CATIA from u
 | Requirement | Value |
 |---|---|
 | Python | >= 3.10 |
-| pycatia | >= 0.8.3 |
+| pycatia | >= 0.10.0 |
 | wxPython | Required |
 | Open document | Part |
 | Hybrid Design Mode | Should be **off** (script handles this automatically) |

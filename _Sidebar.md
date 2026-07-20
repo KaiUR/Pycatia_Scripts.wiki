@@ -133,6 +133,7 @@
 - [[Export Process Table Parameters]]
 - [[Export Resource List]]
 - [[Export Tool List From Process]]
+- [[Manage Tooling Catalog]]
 - [[Rename Operations From Tool Name]]
 
 ---

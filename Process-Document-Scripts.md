@@ -9,6 +9,7 @@ Scripts in this category require an open CATProcess document.
 | [[Export Process Table Parameters]] | Exports machining parameters from all operations to an Excel file |
 | [[Export Resource List]] | Exports the names of all resources in a process document to CSV |
 | [[Export Tool List From Process]] | Exports all cutting tools from a process document to Excel |
+| [[Manage Tooling Catalog]] | Spreadsheet-style editor for NC tooling catalogs; edit tools in a grid and build the .catalog |
 | [[Rename Operations From Tool Name]] | Automatically renames each operation to match the assigned tool name |
 
 ---
@@ -16,4 +17,4 @@ Scripts in this category require an open CATProcess document.
 **Requirements for all scripts in this category:**
 - CATIA V5 running with an open CATProcess document
 - Python >= 3.10
-- pycatia >= 0.9.5
+- pycatia >= 0.10.0

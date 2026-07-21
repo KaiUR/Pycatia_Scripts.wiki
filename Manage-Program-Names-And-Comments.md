@@ -10,7 +10,7 @@
 
 An editor for the names and comments of a machining process. The part operations, manufacturing programs and operations of the active CATProcess are listed in one grid, each with its name, comment, tool and machining settings, so a whole job can be read and put right in one place. The settings columns are the ones [[Export Process Table Parameters]] writes to Excel — stepover, tolerance, depth of cut and offsets — alongside a warning where an operation is missing one its own type normally carries.
 
-Names and comments are picked from template lists rather than typed: die parts and machines for a part operation, headings for a divider, machining descriptions for a program or an operation. Program names are assembled from the job — programmer, project, die, revision and die part — and can be renumbered across the process in one pass. Program comments are composed from the tool, the description and the two offsets, so a comment always says what the tool is, what it is doing and what it is cutting to.
+Names and comments are picked from template lists rather than typed: die parts and machines for a part operation, headings for a divider, machining descriptions for a program or an operation. Program names are assembled from the job — programmer, project, die, revision and die part — and renumbered part operation by part operation. Program comments are composed from the tool, the description and the two offsets, so a comment always says what the tool is, what it is doing and what it is cutting to.
 
 Edits are staged and previewed against the current values, and the document is untouched until **Apply** is pressed.
 
@@ -31,19 +31,48 @@ Edits are staged and previewed against the current values, and the document is u
 ## Usage
 
 1. Open the CATProcess in CATIA
-2. Run the script
-3. Check the **Job** bar — initial, project, die, revision, code, metal and master
-4. Double-click a row, or select it and press **Edit selected row**
-5. Pick a name and comment, or compose one, then **Stage**
-6. **Apply staged edits to CATIA** writes them; save the document in CATIA to keep them
+2. Run the script — a progress bar shows each program as the tree is read
+3. Check the **Job** bar — initial, project, die and revision, read from the CATPart name
+4. Check **Metal thicknesses** — metal, master, die part code and spotting, per part operation
+5. Double-click a row, or select it and press **Edit selected row**
+6. Pick a name and comment, or compose one, then **Stage**
+7. **Apply staged edits to CATIA** writes them; save the document in CATIA to keep them
 
 | Button | Does |
 |---|---|
 | Edit selected row | Opens the name and comment dialog for that activity |
-| Renumber programs | Numbers the programs in sequence, or by hand |
-| Refresh from CATIA | Reads the whole tree again |
+| Metal thicknesses | Metal, master, code and spotting for each part operation |
+| Renumber programs | Numbers the programs part operation by part operation |
+| Refresh from CATIA | Reads the whole tree again, behind the progress bar |
 | Clear staged edit | Drops the staged values on the selected row |
 | Apply staged edits to CATIA | Writes every staged value |
+| Edit templates | Adds, edits, reorders and removes the dropdown entries |
+| Clear saved settings | Deletes the saved files and restores the shipped templates |
+| Help | The whole of this page, inside the script |
+
+---
+
+## Metal thicknesses
+
+Every thickness found in the design parts is listed with the master it was named with and the body name it came from — the same body carries both, as `MASTER PANEL LH CP02 REV11 - UPPER IS MASTER - METAL IS 1.5mm`. Rows can be added by hand where a part states nothing, and only rows added by hand can be edited or deleted.
+
+Below, each part operation says which row applies to it, along with its die part code and spotting:
+
+| Part operation | Code | Metal mm | Master | Spotting mm | Spotting | Use |
+|---|---|---|---|---|---|---|
+| UPPER PAD (OKUMA) | UP | 1.5 | UPPER | 0.3 | built in | 1.5mm   UPPER |
+| LOWER POST (MECOF) | LP | 1.5 | UPPER | | | 1.5mm   UPPER |
+
+Picking a row in **Use** fills the thickness and master together, so they cannot come from different rows. Where the whole process turns up a single thickness, every part operation defaults to it. Two die parts of different thickness each keep their own — there is no one figure for the job.
+
+---
+
+## Spotting
+
+Spotting is material left on for hand work at try out. It is set per part operation, either way:
+
+- **built in** — the allowance is added to every offset, so finish cuts to `+0.3`, and the comment carries `SPOTTING +0.3MM BUILT IN` on its own line
+- **at the machine** — the programs are unchanged and the comment tells the operator: `LEAVE 0.3MM FOR SPOTTING`
 
 ---
 
@@ -63,7 +92,9 @@ A program comment is composed rather than typed:
 | `TO ...MM` | The stage: rough +2.0 or +0.7, semi-finish +0.3, finish 0.0, Z check 0.0 |
 | `(M/C: ...MM)` | What the operations actually machine to, from **Offset on part** |
 
-The stage figure is what the stage always means and does not move when metal comes off. The machined figure does, and is shown only when the two differ — so a part that is its own master reads `TO 0.0MM` with nothing after it.
+The stage figure is what the stage always means and does not move when metal comes off. The machined figure does, and is shown only when the two differ — so a part that is on the master side reads `TO 0.0MM` with nothing after it.
+
+A part operation comment is built from ticked lines — the job description, `UPPER IS MASTER`, `METAL IS 1.5MM`, `PROFILES ARE ...MM` with its own value box — with the master and metal lines already filled in from the design part.
 
 ---
 
@@ -86,23 +117,9 @@ Worked through, metal 1.5 with `UPPER IS MASTER`:
 | Semi-finish +0.3 | `TO +0.3MM` | `TO +0.3MM (M/C: -1.2MM)` |
 | Finish 0.0 | `TO 0.0MM` | `TO 0.0MM (M/C: -1.5MM)` |
 
+Whether a part is an upper or a lower one comes from the part operation's name — name it `UPPER PAD` and it is an upper part. A name that says neither, such as `ROLLER CAM POS_01`, gets no offset, because being wrong here is wrong by the whole metal thickness.
+
 The rule is only a fallback. Where the operations state an **Offset on part**, that is used instead and the rule is used to check it — a program whose operations disagree with its stage is reported rather than corrected.
-
----
-
-## Where the job details come from
-
-| Detail | Source |
-|---|---|
-| Project, die, revision | The CATPart file name — `TJ104`, `D45_03` |
-| Metal thickness, master | The design part, from the body naming them: `MASTER PANEL LH CP02 REV11 - UPPER IS MASTER - METAL IS 1.5mm` |
-| Side | The `UPPER` / `LOWER` prefix on the die part name |
-| Die part code | Suggested from the die part name — `LOWER POST` is `LP` — and editable |
-| Programmer initial | Typed once and remembered |
-
-Metal belongs to the panel, so it is read per part operation: two die parts of different thickness each get their own. Where one part names more than one thickness, the choice is offered with the body name each came from.
-
-Nothing here is guessed. A die number found only as an OP number is reported unconfirmed, and a part whose side cannot be read from its name gets no offset at all — being wrong about the side is wrong by the whole metal thickness.
 
 ---
 
@@ -120,9 +137,17 @@ A   104   D45   03   LP   01
 +---------------------------- programmer initial
 ```
 
-**Renumber programs** numbers them in sequence from a starting number and step, or one at a time by typing in the Number column. Dividers take no number and are skipped. *Rebuild the whole name from the job settings* switches between regenerating the whole token and changing only the trailing number.
+The die part code belongs to the part operation, so two part operations in one process name their programs differently — `...UP01` under the pad, `...LP01` under the post.
+
+**Renumber programs** groups the programs under their part operations, each with its own start and step on its header row, and numbering restarts for every part operation. Type in the Number column to set any one by hand. Dividers take no number and are skipped. *Rebuild the whole name from the job settings* switches between regenerating the whole token and changing only the trailing number.
 
 A trailing number is read as a program number only where the name is built on the job's stem. A program CATIA named itself — `Manufacturing Program.14` — ends in CATIA's own activity counter, so it is ignored and the next free number is offered instead.
+
+---
+
+## Templates
+
+Every dropdown is fed by a list that **Edit templates** can change — die parts, machines, job descriptions, part operation comments, masters, dividers, operation descriptions, tools and die numbers. Entries can be added, edited, reordered, sorted and removed, and whole sets exported to a file and imported again, replacing or merging. Unticking *Use the entries built into the script* keeps only the entries added by hand; the shipped lists are always held, so any list can be put back.
 
 ---
 
@@ -146,5 +171,5 @@ The three tree levels run from blue down to cream, so depth reads as brightness;
 - **Nothing is written until Apply.** Edits are staged beside the current values and shown in green. Opening a row and pressing Stage without changing anything stages nothing.
 - **Placeholders** in a template — `**.**MM`, `***mm`, `0.*mm`, `POS_##` — are asked for when the edit is staged, and the template's own spelling of the unit is kept.
 - **CATIA's `No Description` placeholder** is read as no comment at all.
-- Templates are embedded in the script; user additions go to `%APPDATA%\pycatia_scripts\Manage_Program_Names_And_Comments\`.
-- Only the programmer initial and the default machine are remembered between runs. Project, die, revision, metal and master belong to the document and are read from it every time, so a part name that fails to parse can never inherit the last job's die number.
+- Two files live in `%APPDATA%\pycatia_scripts\Manage_Program_Names_And_Comments\`: `settings.json` holds the programmer initial and the machine, nothing else; `templates.json` holds the template lists once they have been edited. **Clear saved settings** deletes both.
+- Project, die, revision, metal and master belong to the document and are read from it every run, so a part name that fails to parse can never inherit the last job's die number.

@@ -8,11 +8,11 @@
 
 ## Description
 
-Lists the whole machining tree — part operations, manufacturing programs and their operations — with each activity's name, comment, tool and machining settings, and sets names and comments from template lists.
+An editor for the names and comments of a machining process. The part operations, manufacturing programs and operations of the active CATProcess are listed in one grid, each with its name, comment, tool and machining settings, so a whole job can be read and put right in one place. The settings columns are the ones [[Export Process Table Parameters]] writes to Excel — stepover, tolerance, depth of cut and offsets — alongside a warning where an operation is missing one its own type normally carries.
 
-The settings shown are the same ones [[Export Process Table Parameters]] exports, read by parameter name so operation types whose parameters sit at different indices still report correctly. A setting counts as missing only where another operation of the same type has one, so a pencil trace is not flagged for the stepover it never had.
+Names and comments are picked from template lists rather than typed: die parts and machines for a part operation, headings for a divider, machining descriptions for a program or an operation. Program names are assembled from the job — programmer, project, die, revision and die part — and can be renumbered across the process in one pass. Program comments are composed from the tool, the description and the two offsets, so a comment always says what the tool is, what it is doing and what it is cutting to.
 
-Nothing is written to the document until **Apply** is pressed, and only values that actually differ from what is there are written.
+Edits are staged and previewed against the current values, and the document is untouched until **Apply** is pressed.
 
 ---
 

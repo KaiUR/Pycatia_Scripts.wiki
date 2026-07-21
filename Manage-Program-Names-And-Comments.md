@@ -131,11 +131,13 @@ A trailing number is read as a program number only where the name is built on th
 | Colour | Row |
 |---|---|
 | Blue | Part operation |
+| Pale blue | Manufacturing program |
+| Cream | Operation |
 | Amber | Divider — a program carrying a `*** heading ***` |
-| Grey-blue | Manufacturing program |
-| Lavender | Operation |
 | Green | Staged, waiting for Apply |
 | Red text | A setting this operation type should have but does not |
+
+The three tree levels run from blue down to cream, so depth reads as brightness; dividers are amber to stand out from the programs they sit among.
 
 ---
 

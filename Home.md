@@ -56,6 +56,7 @@ Scripts that work on CATDrawing documents.
 | [[Export Drawing Dimensions To CSV]] | Exports all dimensions from the active CATDrawing to CSV |
 | [[Update All Drawing Views]] | Forces an update of all views across all sheets in the active drawing document |
 | [[Update Title Block From Properties]] | Maps document properties to drawing title block text fields via a GUI dialog |
+| [[Update Title Block Headings]] | Edit the heading labels in the title block of the active CATDrawing sheet |
 
 ---
 
@@ -78,6 +79,7 @@ Scripts that require an open CATPart document.
 | [[Create ISM OSM STEP Files]] | Creates two STEP files from ISM and OSM surfaces |
 | [[Create Spline From Coordinates]] | Creates a GSD point set and spline from X Y (or X Y Z) coordinates loaded from a file or pasted into the dialog |
 | [[Delete Deactivated Features]] | Deletes all deactivated hybrid shapes inside a selected geometric set |
+| [[Delete Hidden Elements In Geometric Set]] | Deletes all hidden shapes and hidden child geometric sets inside a selected geometric set |
 | [[Export 3D Annotations To CSV]] | Exports all FTA 3D annotations from the active part to CSV |
 | [[Export All Parameters To CSV]] | Exports all parameters from the active part to CSV |
 | [[Export Curve Lengths Surface Areas To CSV]] | Exports curve lengths and surface areas from a geometric set to CSV |
@@ -140,6 +142,7 @@ Scripts that generate geometry from mathematical definitions or user-supplied co
 |---|---|
 | [[Custom Coordinate Airfoil Generator]] | Generates a GSD point set and spline from user-supplied X Y (or X Y Z) coordinates loaded from a file or pasted into the dialog |
 | [[Ellipse Generator]] | Generates an ellipse as a point set and closed GSD spline from semi-major and semi-minor axes |
+| [[Hole Size Test Plate Generator]] | Generates a rectangular test plate with a grid of through-holes of incrementally increasing diameter |
 | [[Involute Gear Generator]] | Generates a fully parametric involute spur gear |
 | [[NACA 4 Digit Airfoil Generator]] | Generates a NACA 4-digit series airfoil as a GSD point set and closed spline at a user-defined chord length and resolution |
 | [[NACA 5 Digit Airfoil Generator]] | Generates a NACA 5-digit series airfoil as a GSD point set and closed spline at a user-defined chord length and resolution |
@@ -162,6 +165,7 @@ Scripts that require an open CATProcess document.
 | [[Export Resource List]] | Exports the names of all resources in a process document to CSV |
 | [[Export Tool List From Process]] | Exports all cutting tools from a process document to Excel |
 | [[Manage Program Names And Comments]] | Reviews the machining tree and sets program and operation names and comments from template lists; builds and renumbers program names |
+| [[Manage Tooling Catalog]] | Spreadsheet-style editor for NC tooling catalogs; edit tools in a grid and build the .catalog |
 | [[Rename Operations From Tool Name]] | Automatically renames each operation to match the assigned tool name |
 
 ---
@@ -190,6 +194,7 @@ Standalone utilities for managing the CATIA environment — no open document req
 |---|---|
 | [[Backup CATIA Settings]] | Zip up the CATSettings folder for selected CATIA V5 versions to a chosen backup location |
 | [[Clear CATIA Temp Files]] | Delete accumulated files from CATTemp and CATReport folders for selected CATIA V5 versions |
+| [[Clear Script Settings]] | Delete all persistent saved settings for pycatia_scripts, resetting every script to factory defaults |
 | [[Configure CATIA Version Settings]] | Configure per-version settings paths and window titles for all installed CATIA V5 versions |
 | [[Kill CATIA Processes]] | Force-closes all running CATIA processes to clear stale COM registrations |
 | [[Open CATIA Settings Folder]] | Open the CATSettings folder for a selected CATIA V5 version in Windows Explorer |

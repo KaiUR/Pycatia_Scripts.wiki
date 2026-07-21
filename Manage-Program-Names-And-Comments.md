@@ -52,13 +52,13 @@ Edits are staged and previewed against the current values, and the document is u
 A program comment is composed rather than typed:
 
 ```
-32BN SEMI-FINISH SWEEP TO +0.3MM
-32BN FINISH SWEEP TO 0.0MM (M/C: -0.7MM)
+16BN SEMI-FINISH SWEEP TO +0.3MM
+16BN FINISH SWEEP TO 0.0MM (M/C: -1.5MM)
 ```
 
 | Piece | Where it comes from |
 |---|---|
-| Tool | The program's tool change, closed up for a ball nose — `T2 32 BN` becomes `32BN` |
+| Tool | The program's tool change, closed up for a ball nose — `T4 16 BN` becomes `16BN` |
 | Description | The description list |
 | `TO ...MM` | The stage: rough +2.0 or +0.7, semi-finish +0.3, finish 0.0, Z check 0.0 |
 | `(M/C: ...MM)` | What the operations actually machine to, from **Offset on part** |
@@ -77,14 +77,14 @@ The master side is cut to nominal; the other side has the metal taken off it. `B
 | `LOWER` | `nominal - metal` | nominal |
 | `BOTH` | nominal | nominal |
 
-Worked through, metal 0.7 with `UPPER IS MASTER`:
+Worked through, metal 1.5 with `UPPER IS MASTER`:
 
 | Stage | Upper part | Lower part |
 |---|---|---|
-| Z-level rough +2.0 | `TO +2.0MM` | `TO +2.0MM (M/C: +1.3MM)` |
-| Rough +0.7 | `TO +0.7MM` | `TO +0.7MM (M/C: 0.0MM)` |
-| Semi-finish +0.3 | `TO +0.3MM` | `TO +0.3MM (M/C: -0.4MM)` |
-| Finish 0.0 | `TO 0.0MM` | `TO 0.0MM (M/C: -0.7MM)` |
+| Z-level rough +2.0 | `TO +2.0MM` | `TO +2.0MM (M/C: +0.5MM)` |
+| Rough +0.7 | `TO +0.7MM` | `TO +0.7MM (M/C: -0.8MM)` |
+| Semi-finish +0.3 | `TO +0.3MM` | `TO +0.3MM (M/C: -1.2MM)` |
+| Finish 0.0 | `TO 0.0MM` | `TO 0.0MM (M/C: -1.5MM)` |
 
 The rule is only a fallback. Where the operations state an **Offset on part**, that is used instead and the rule is used to check it — a program whose operations disagree with its stage is reported rather than corrected.
 
@@ -94,8 +94,8 @@ The rule is only a fallback. Where the operations state an **Offset on part**, t
 
 | Detail | Source |
 |---|---|
-| Project, die, revision | The CATPart file name — `TJ862`, `D20_08` |
-| Metal thickness, master | The design part, from the body naming them: `MASTER PANEL RH CP12 REV47 - UPPER IS MASTER - METAL IS 0.7mm` |
+| Project, die, revision | The CATPart file name — `TJ104`, `D45_03` |
+| Metal thickness, master | The design part, from the body naming them: `MASTER PANEL LH CP02 REV11 - UPPER IS MASTER - METAL IS 1.5mm` |
 | Side | The `UPPER` / `LOWER` prefix on the die part name |
 | Die part code | Suggested from the die part name — `LOWER POST` is `LP` — and editable |
 | Programmer initial | Typed once and remembered |
@@ -111,7 +111,7 @@ Nothing here is guessed. A die number found only as an OP number is reported unc
 Programs are named as one token:
 
 ```
-K   862   D20   08   US   01
+A   104   D45   03   LP   01
 |   |     |     |    |    +-- program number
 |   |     |     |    +------- die part code
 |   |     |     +------------ revision
@@ -122,7 +122,7 @@ K   862   D20   08   US   01
 
 **Renumber programs** numbers them in sequence from a starting number and step, or one at a time by typing in the Number column. Dividers take no number and are skipped. *Rebuild the whole name from the job settings* switches between regenerating the whole token and changing only the trailing number.
 
-A trailing number is read as a program number only where the name is built on the job's stem. A program CATIA named itself — `Manufacturing Program.19` — ends in CATIA's own activity counter, so it is ignored and the next free number is offered instead.
+A trailing number is read as a program number only where the name is built on the job's stem. A program CATIA named itself — `Manufacturing Program.14` — ends in CATIA's own activity counter, so it is ignored and the next free number is offered instead.
 
 ---
 

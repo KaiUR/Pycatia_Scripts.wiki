@@ -164,7 +164,7 @@ Scripts that require an open CATProcess document.
 | [[Export Process Table Parameters]] | Exports machining parameters from all operations to an Excel file |
 | [[Export Resource List]] | Exports the names of all resources in a process document to CSV |
 | [[Export Tool List From Process]] | Exports all cutting tools from a process document to Excel |
-| [[Manage Program Names And Comments]] | Reviews the machining tree and sets program and operation names and comments from template lists; builds and renumbers program names |
+| [[Manage Program Names And Comments]] | Reviews the machining tree and sets program and operation names and comments from template lists; builds and renumbers program names; sets PP instructions |
 | [[Manage Tooling Catalog]] | Spreadsheet-style editor for NC tooling catalogs; edit tools in a grid and build the .catalog |
 | [[Rename Operations From Tool Name]] | Automatically renames each operation to match the assigned tool name |
 

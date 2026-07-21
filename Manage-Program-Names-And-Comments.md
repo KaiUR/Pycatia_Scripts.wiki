@@ -1,7 +1,7 @@
 # Manage Program Names And Comments
 
 **File:** `Process_Document_Scripts/Manage_Program_Names_And_Comments.py`  
-**Version:** 1.0  
+**Version:** 1.1  
 **Document Type:** CATProcess
 
 ---
@@ -12,7 +12,7 @@ An editor for the names and comments of a machining process. The part operations
 
 Names and comments are picked from template lists rather than typed: die parts and machines for a part operation, headings for a divider, machining descriptions for a program or an operation. Program names are assembled from the job — programmer, project, die, revision and die part — and renumbered part operation by part operation. Program comments are composed from the tool, the description and the two offsets, so a comment always says what the tool is, what it is doing and what it is cutting to.
 
-Edits are staged and previewed against the current values, and the document is untouched until **Apply** is pressed.
+Edits are staged in place — the **Name**, **Comment** and **PP instruction** columns show what each row is heading for, coloured green while it waits — and the document is untouched until **Apply** is pressed.
 
 ---
 
@@ -36,7 +36,7 @@ Edits are staged and previewed against the current values, and the document is u
 4. Check **Metal thicknesses** — metal, master, die part code and spotting, per part operation
 5. Double-click a row, or select it and press **Edit selected row**
 6. Pick a name and comment, or compose one, then **Stage**
-7. **Apply staged edits to CATIA** writes them; save the document in CATIA to keep them
+7. **Apply staged edits to CATIA** writes them straight away; save the document in CATIA to keep them
 
 | Button | Does |
 |---|---|
@@ -44,8 +44,8 @@ Edits are staged and previewed against the current values, and the document is u
 | Metal thicknesses | Metal, master, code and spotting for each part operation |
 | Renumber programs | Numbers the programs part operation by part operation |
 | Refresh from CATIA | Reads the whole tree again, behind the progress bar |
-| Clear staged edit | Drops the staged values on the selected row |
-| Apply staged edits to CATIA | Writes every staged value |
+| Clear staged edit | Drops the staged values on the selected row, so it shows the document again |
+| Apply staged edits to CATIA | Writes every staged value, without asking to confirm |
 | Edit templates | Adds, edits, reorders and removes the dropdown entries |
 | Clear saved settings | Deletes the saved files and restores the shipped templates |
 | Help | The whole of this page, inside the script |
@@ -145,9 +145,24 @@ A trailing number is read as a program number only where the name is built on th
 
 ---
 
+## PP instructions
+
+A `PPInstruction` — the activity sitting at the head of a program — cuts nothing, and carries two separate things:
+
+| Field | Example | What it is |
+|---|---|---|
+| Name | `MECOF_HEAD` | What the activity is called in the tree |
+| PP instruction | `head/'TCB6'` | What the post processor actually reads |
+
+Renaming the activity does **not** change what gets posted. The instruction lives in the activity's `PP words syntax` parameter, and is set on its own row in the edit window, staged and applied like a name or a comment, and shown in its own **PP instruction** column in the grid.
+
+Each has its own template list, **PP instruction names** and **PP instructions**, and both ship empty — the entries belong to the shop and its machines rather than to the script. Add your own under **Edit templates** and press Save to keep them; they export and import like any other list. Because they ship empty, **Reset this list** on either one empties it rather than restoring anything, and says so before it does.
+
+---
+
 ## Templates
 
-Every dropdown is fed by a list that **Edit templates** can change — die parts, machines, job descriptions, part operation comments, masters, dividers, operation descriptions, tools and die numbers. Entries can be added, edited, reordered, sorted and removed, and whole sets exported to a file and imported again, replacing or merging. Unticking *Use the entries built into the script* keeps only the entries added by hand; the shipped lists are always held, so any list can be put back.
+Every dropdown is fed by a list that **Edit templates** can change — die parts, machines, job descriptions, part operation comments, masters, dividers, operation descriptions, PP instruction names, PP instructions, tools and die numbers. Entries can be added, edited, reordered, sorted and removed, and whole sets exported to a file and imported again, replacing or merging. A file that does not mention a list leaves that list alone. Unticking *Use the entries built into the script* keeps only the entries added by hand; the shipped lists are always held, so any list can be put back.
 
 ---
 
@@ -159,7 +174,7 @@ Every dropdown is fed by a list that **Edit templates** can change — die parts
 | Pale blue | Manufacturing program |
 | Cream | Operation |
 | Amber | Divider — a program carrying a `*** heading ***` |
-| Green | Staged, waiting for Apply |
+| Green | A staged Name, Comment or PP instruction, shown in place and waiting for Apply — with a darker mark on the Level column so the row is easy to find |
 | Red text | A setting this operation type should have but does not |
 
 The three tree levels run from blue down to cream, so depth reads as brightness; dividers are amber to stand out from the programs they sit among.
@@ -168,7 +183,9 @@ The three tree levels run from blue down to cream, so depth reads as brightness;
 
 ## Notes
 
-- **Nothing is written until Apply.** Edits are staged beside the current values and shown in green. Opening a row and pressing Stage without changing anything stages nothing.
+- **Nothing is written until Apply.** Edits are staged over the current values and shown in green; **Clear staged edit** puts a row back to what the document still holds. Opening a row and pressing Stage without changing anything stages nothing. Apply writes without a further prompt, so the staged values in the grid are the confirmation.
+- **Reopening an edited row** brings back what was staged, not what is being replaced — the description, the stage and the offsets are all read from the staged comment.
+- **Numbering counts staged names.** A program staged as `...LP05` has claimed number 5, so the next free number offered is 6 rather than a number already spoken for.
 - **Placeholders** in a template — `**.**MM`, `***mm`, `0.*mm`, `POS_##` — are asked for when the edit is staged, and the template's own spelling of the unit is kept.
 - **CATIA's `No Description` placeholder** is read as no comment at all.
 - Two files live in `%APPDATA%\pycatia_scripts\Manage_Program_Names_And_Comments\`: `settings.json` holds the programmer initial and the machine, nothing else; `templates.json` holds the template lists once they have been edited. **Clear saved settings** deletes both.

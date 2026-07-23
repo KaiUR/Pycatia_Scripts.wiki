@@ -1,14 +1,16 @@
 # Manage Program Names And Comments
 
 **File:** `Process_Document_Scripts/Manage_Program_Names_And_Comments.py`  
-**Version:** 1.1  
+**Version:** 1.2  
 **Document Type:** CATProcess
 
 ---
 
 ## Description
 
-An editor for the names and comments of a machining process. The part operations, manufacturing programs and operations of the active CATProcess are listed in one grid, each with its name, comment, tool and machining settings, so a whole job can be read and put right in one place. The settings columns are the ones [[Export Process Table Parameters]] writes to Excel — stepover, tolerance, depth of cut and offsets — alongside a warning where an operation is missing one its own type normally carries.
+An editor for the names and comments of a machining process. The part operations, manufacturing programs and operations of the active CATProcess are listed in one grid, each with its name, comment, tool and machining settings, so a whole job can be read and put right in one place. The settings columns are the ones [[Export Process Table Parameters]] writes to Excel — stepover, tolerance, depth of cut and offsets — alongside a warning where an operation is missing one its own type normally carries. A contour-driven operation's stepover is read from its **Minimum step distance** and its depth of cut from **Maximum depth of cut**; the CATIA Roughing operation is shown as **Roughing** with its pass overlap as the stepover, a ratio as a percentage of the tool diameter.
+
+Stepover, depth of cut and the Offset on part are checked against editable limits — see **Checks** below — and a value that is off goes on red.
 
 Names and comments are picked from template lists rather than typed: die parts and machines for a part operation, headings for a divider, machining descriptions for a program or an operation. Program names are assembled from the job — programmer, project, die, revision and die part — and renumbered part operation by part operation. Program comments are composed from the tool, the description and the two offsets, so a comment always says what the tool is, what it is doing and what it is cutting to.
 
@@ -34,21 +36,50 @@ Edits are staged in place — the **Name**, **Comment** and **PP instruction** c
 2. Run the script — a progress bar shows each program as the tree is read
 3. Check the **Job** bar — initial, project, die and revision, read from the CATPart name
 4. Check **Metal thicknesses** — metal, master, die part code and spotting, per part operation
-5. Double-click a row, or select it and press **Edit selected row**
+5. Double-click a row, or select one or more — Ctrl or Shift — and press **Edit selected rows**
 6. Pick a name and comment, or compose one, then **Stage**
 7. **Apply staged edits to CATIA** writes them straight away; save the document in CATIA to keep them
 
+The buttons are grouped by colour: blue edits rows, green handles the staged edits, amber holds the settings, grey the window itself.
+
 | Button | Does |
 |---|---|
-| Edit selected row | Opens the name and comment dialog for that activity |
+| Edit selected rows | Opens the name and comment dialog for the selected rows — one, or several as a group |
 | Metal thicknesses | Metal, master, code and spotting for each part operation |
 | Renumber programs | Numbers the programs part operation by part operation |
-| Refresh from CATIA | Reads the whole tree again, behind the progress bar |
 | Clear staged edit | Drops the staged values on the selected row, so it shows the document again |
 | Apply staged edits to CATIA | Writes every staged value, without asking to confirm |
 | Edit templates | Adds, edits, reorders and removes the dropdown entries |
-| Clear saved settings | Deletes the saved files and restores the shipped templates |
+| Edit limits | Sets the allowed stepover, pass overlap and depth of cut values the checks go by |
+| Clear saved settings | Deletes the saved files and restores the shipped templates and limits |
+| Refresh from CATIA | Reads the whole tree again, behind the progress bar |
 | Help | The whole of this page, inside the script |
+
+---
+
+## Group edits
+
+Select several rows of one kind — programs with programs, operations with operations — and **Edit selected rows** opens one dialog for the lot. Only what is actually changed in the dialog is applied, so opening a group and staging with the name untouched renames nothing:
+
+- **A built name numbers on in sequence.** Press **Use as name** and the first program takes that number, the next the next, and so on down the selection. Dividers keep their names and take no number.
+- **A composed comment is built again for each program** with its own tool and its own measured offset — the description and stage are shared, so one program's tool is never written into another's comment. Dividers get no composed comment.
+- **Anything typed rather than composed** is applied to every row as it stands.
+
+---
+
+## Checks
+
+Three settings are checked, and a value that is off goes on red:
+
+| Setting | Rule |
+|---|---|
+| Stepover | Has to sit on the allowed list for the operation's stage — roughing 3, 2 or 1mm, semi-finish 1.5 or 1mm, finish 1 or 0.5mm |
+| Roughing operation | The CATIA Roughing operation is checked on its own two rules instead, whatever its stage: a pass overlap of 50% and a depth of cut of 1, 1.5 or 2mm |
+| Offset on part | Has to match what the offset rule works out from the stage, master, metal and spotting |
+
+The stage is read from the operation's comment or name, or failing that its program's; a name CATIA gave the operation itself — `Roughing.1`, `Sweeping.3` — is its type with a counter, not a statement of the stage, so it is not read as one. Anything that cannot be worked out — no stage, no master, no metal — is not checked, so a red cell is always a value that is genuinely off.
+
+All the allowed values are editable under **Edit limits**, as comma separated lists, and saved to `limits.json` once changed.
 
 ---
 
@@ -175,6 +206,7 @@ Every dropdown is fed by a list that **Edit templates** can change — die parts
 | Cream | Operation |
 | Amber | Divider — a program carrying a `*** heading ***` |
 | Green | A staged Name, Comment or PP instruction, shown in place and waiting for Apply — with a darker mark on the Level column so the row is easy to find |
+| Red cell | A stepover or depth of cut off the allowed values, or an Offset on part that does not match the offset rule — see **Checks** and **Edit limits** |
 | Red text | A setting this operation type should have but does not |
 
 The three tree levels run from blue down to cream, so depth reads as brightness; dividers are amber to stand out from the programs they sit among.
@@ -188,5 +220,5 @@ The three tree levels run from blue down to cream, so depth reads as brightness;
 - **Numbering counts staged names.** A program staged as `...LP05` has claimed number 5, so the next free number offered is 6 rather than a number already spoken for.
 - **Placeholders** in a template — `**.**MM`, `***mm`, `0.*mm`, `POS_##` — are asked for when the edit is staged, and the template's own spelling of the unit is kept.
 - **CATIA's `No Description` placeholder** is read as no comment at all.
-- Two files live in `%APPDATA%\pycatia_scripts\Manage_Program_Names_And_Comments\`: `settings.json` holds the programmer initial and the machine, nothing else; `templates.json` holds the template lists once they have been edited. **Clear saved settings** deletes both.
+- Three files live in `%APPDATA%\pycatia_scripts\Manage_Program_Names_And_Comments\`: `settings.json` holds the programmer initial and the machine, nothing else; `templates.json` holds the template lists once they have been edited; `limits.json` holds the allowed values the checks go by, once edited. **Clear saved settings** deletes all three.
 - Project, die, revision, metal and master belong to the document and are read from it every run, so a part name that fails to parse can never inherit the last job's die number.

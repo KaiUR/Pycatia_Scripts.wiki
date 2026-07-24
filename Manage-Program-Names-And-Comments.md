@@ -1,7 +1,7 @@
 # Manage Program Names And Comments
 
 **File:** `Process_Document_Scripts/Manage_Program_Names_And_Comments.py`  
-**Version:** 1.4  
+**Version:** 1.5  
 **Document Type:** CATProcess
 
 ---
@@ -209,7 +209,7 @@ Every dropdown is fed by a list that **Edit templates** can change — die parts
 | Red cell | A stepover or depth of cut off the allowed values, or an Offset on part that does not match the offset rule — see **Checks** and **Edit limits** |
 | Red text | A setting this operation type should have but does not |
 
-The three tree levels run from blue down to cream, so depth reads as brightness; dividers are amber to stand out from the programs they sit among.
+The three tree levels run from blue down to cream, so depth reads as brightness; dividers are amber to stand out from the programs they sit among. A thin blank band sits before each part operation after the first, so each one reads as its own group — it is not a row, cannot be edited and counts for nothing.
 
 ---
 
@@ -220,5 +220,7 @@ The three tree levels run from blue down to cream, so depth reads as brightness;
 - **Numbering counts staged names.** A program staged as `...LP05` has claimed number 5, so the next free number offered is 6 rather than a number already spoken for.
 - **Placeholders** in a template — `**.**MM`, `***mm`, `0.*mm`, `POS_##` — are asked for when the edit is staged, and the template's own spelling of the unit is kept.
 - **CATIA's `No Description` placeholder** is read as no comment at all.
+- **The summary above the grid holds its height.** It shows two part operations and scrolls for the rest, so a process with many part operations cannot squeeze the grid out of the window.
+- **Reading the tree is quick.** Only the first operation of each type is walked parameter by parameter; the rest are read off remembered positions, each one checked by name before its value is trusted, so a big process opens in a fraction of the time it used to.
 - Three files live in `%APPDATA%\pycatia_scripts\Manage_Program_Names_And_Comments\`: `settings.json` holds the programmer initial and the machine, nothing else; `templates.json` holds the template lists once they have been edited; `limits.json` holds the allowed values the checks go by, once edited. **Clear saved settings** deletes all three.
 - Project, die, revision, metal and master belong to the document and are read from it every run, so a part name that fails to parse can never inherit the last job's die number.

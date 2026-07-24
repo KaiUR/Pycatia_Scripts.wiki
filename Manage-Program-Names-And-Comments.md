@@ -1,14 +1,14 @@
 # Manage Program Names And Comments
 
 **File:** `Process_Document_Scripts/Manage_Program_Names_And_Comments.py`  
-**Version:** 1.3  
+**Version:** 1.4  
 **Document Type:** CATProcess
 
 ---
 
 ## Description
 
-An editor for the names and comments of a machining process. The part operations, manufacturing programs and operations of the active CATProcess are listed in one grid, each with its name, comment, tool and machining settings, so a whole job can be read and put right in one place. The settings columns are the ones [[Export Process Table Parameters]] writes to Excel — stepover, tolerance, depth of cut and offsets — alongside a warning where an operation is missing one its own type normally carries. A contour-driven operation's depth of cut is read from **Maximum depth of cut**; the CATIA Roughing operation is shown as **Roughing** with its pass overlap as the stepover, a ratio as a percentage of the tool diameter.
+An editor for the names and comments of a machining process. The part operations, manufacturing programs and operations of the active CATProcess are listed in one grid, each with its name, comment, tool and machining settings, so a whole job can be read and put right in one place. The settings columns are the ones [[Export Process Table Parameters]] writes to Excel — stepover, tolerance, depth of cut and offsets — alongside a warning where an operation is missing one its own type normally carries. A contour-driven operation's stepover is read from **Step distance** — the dialog value — and its depth of cut from **Maximum depth of cut**; the CATIA Roughing operation is shown as **Roughing** with its pass overlap as the stepover, a ratio as a percentage of the tool diameter.
 
 Stepover, depth of cut and the Offset on part are checked against editable limits — see **Checks** below — and a value that is off goes on red.
 

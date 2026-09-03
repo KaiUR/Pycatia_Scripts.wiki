@@ -40,7 +40,7 @@ Edits are staged in place — the **Name**, **Comment** and **PP instruction** c
 6. Pick a name and comment, or compose one, then **Stage**
 7. **Apply staged edits to CATIA** writes them straight away; save the document in CATIA to keep them
 
-The bottom row reads like a menu bar: **Edit** and **Add / Remove** drop a menu, the rest are plain buttons. Coloured to match: blue for editing, purple for auto naming, orange for adding and removing, green for the staged edits, grey for the window.
+The bottom row reads like a menu bar: **Edit** and **PP instruction** drop a menu, the rest are plain buttons. Coloured to match: blue for editing, purple for auto naming, orange for the PP instruction, green for the staged edits, grey for the window.
 
 | Button | Menu item | Does |
 |---|---|---|
@@ -51,17 +51,16 @@ The bottom row reads like a menu bar: **Edit** and **Add / Remove** drop a menu,
 | | Edit limits | Sets the allowed stepover, pass overlap and depth of cut values the checks go by |
 | | Clear saved settings | Deletes the saved files and restores the shipped templates and limits |
 | **Auto name & comment** | | Names and comments whole part operations at once — see **Auto name and comment** below |
-| **Add / Remove** ▾ | Add program | Creates a blank program under a chosen part operation, named afterwards the ordinary way |
-| | Add PP instruction | Creates a blank PP instruction in a chosen program, set afterwards on its own row |
-| | Remove program | Deletes the selected program, its operations with it |
-| | Remove PP instruction | Deletes the selected PP instruction |
+| **PP instruction** ▾ | Add blank | Inserts a blank PP instruction, set afterwards on its row, placed by what is selected — pick the program and it goes in first, pick an operation and it goes after it |
+| | Add defined... | Same placement, but a dialog takes the name, comment and instruction first, so a fully defined one goes in in one step |
+| | Remove | Deletes the selected PP instruction |
 | **Clear staged edits** | | Drops the staged values on the selected row, so it shows the document again |
 | **Apply staged edits** | | Writes every staged value, without asking to confirm |
 | **Refresh from CATIA** | | Reads the whole tree again, behind the progress bar |
 | **Help** | | The whole of this page, inside the script |
 | **Close** | | Closes the window |
 
-**Add** and **Remove** change the document straight away — creating or deleting an activity cannot be staged. Where staged edits are waiting they are confirmed lost first, because the tree is read again afterwards.
+Adding or removing a PP instruction changes the document straight away — creating or deleting an activity cannot be staged — so where staged edits are waiting they are confirmed lost first, because the tree is read again afterwards. A **program** cannot be created or deleted through automation (the V5 automation API has no method for it), so there is no add or remove for programs: make and delete those in CATIA, and name and organise them here.
 
 ---
 
@@ -153,9 +152,11 @@ A program comment is composed rather than typed:
 | Tool | The program's tool change, closed up for a ball nose — `T4 16 BN` becomes `16BN` |
 | Description | The description list |
 | `TO ...MM` | The stage: rough +2.0 or +0.7, semi-finish +0.3, finish 0.0, Z check 0.0 — the **Nominal** column in the grid |
-| `(M/C: ...MM)` | What the operations actually machine to, from **Offset on part** — the **M/C** column in the grid, beside Nominal |
+| `(M/C: ...MM)` | The machine offset the master and metal rule gives — the stage nominal moved to this part's side — the **M/C** column in the grid, beside Nominal |
 
-The stage figure is what the stage always means and does not move when metal comes off. The machined figure does, and is shown only when the two differ — so a part that is on the master side reads `TO 0.0MM` with nothing after it. The grid carries both side by side: **Nominal** for the stage, **M/C** for the machined offset.
+The stage figure is what the stage always means and does not move when metal comes off. The machine figure does, and is shown only when the two differ — so a part on the master side reads `TO 0.0MM` with nothing after it. The grid carries both side by side: **Nominal** for the stage, **M/C** for the machine offset.
+
+The M/C figure is worked out from the offset rule below — the part side, the master and the metal — **not** read from the operation's own **Offset on part**. So a program whose operation is set to the wrong offset still shows the offset it ought to run to, and it is the **Offset on Part** cell going red (see **Checks**) that flags the operation that disagrees. The two are separate on purpose: M/C is what it should be, Offset on part is what it is.
 
 A part operation comment is built from ticked lines — the job description, `UPPER IS MASTER`, `METAL IS 1.5MM`, `PROFILES ARE ...MM` with its own value box — with the master and metal lines already filled in from the design part.
 
@@ -223,16 +224,17 @@ Each has its own template list, **PP instruction names** and **PP instructions**
 
 ---
 
-## Add and remove programs
+## Adding and removing PP instructions
 
-Under the **Add / Remove** menu:
+Under the **PP instruction** menu, and placed by what is selected the way CATIA does it — select the **program** and it goes in first, before any operation; select an **operation** and it goes straight after that operation:
 
-- **Add program** creates a blank manufacturing program under a chosen part operation.
-- **Add PP instruction** creates a blank `PPInstruction` in a chosen program — a PP instruction belongs to a program, not to a part operation, so the program is asked for.
-- **Remove program** deletes the selected program, its operations with it.
-- **Remove PP instruction** deletes the selected PP instruction.
+- **Add blank** inserts an empty `PPInstruction`, set afterwards on its own row (pick a name and comment, set the instruction, stage and Apply).
+- **Add defined...** opens a small dialog that takes the name, comment and instruction first, so a fully defined one goes in in a single step. Anything left blank in the dialog can still be set on its row afterwards.
+- **Remove** deletes the selected PP instruction.
 
-Whatever is added is created empty and named the usual way — pick a name and comment, set the PP instruction on its own row, stage and Apply — so nothing about creating it sidesteps the templates or the staging. Adding and removing change the document immediately and cannot be undone from the window, so each is confirmed first, and any staged edits are confirmed lost because the tree is read again afterwards.
+Adding or removing changes the document immediately and cannot be undone from the window, so each is confirmed first, and any staged edits are confirmed lost because the tree is read again afterwards.
+
+**Programs cannot be added or removed here.** The V5 automation API has no method to create a manufacturing program — the only thing that comes close, `MfgActivities.Add`, needs an already-existing program object, and there is no way to make one. So programs are created and deleted in CATIA (Insert → Manufacturing Program), and this script names, comments, auto-fills, propagates and organises them.
 
 ---
 

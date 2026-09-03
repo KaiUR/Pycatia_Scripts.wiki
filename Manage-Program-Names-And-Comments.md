@@ -1,7 +1,7 @@
 # Manage Program Names And Comments
 
 **File:** `Process_Document_Scripts/Manage_Program_Names_And_Comments.py`  
-**Version:** 1.5  
+**Version:** 1.6  
 **Document Type:** CATProcess
 
 ---
@@ -40,20 +40,28 @@ Edits are staged in place — the **Name**, **Comment** and **PP instruction** c
 6. Pick a name and comment, or compose one, then **Stage**
 7. **Apply staged edits to CATIA** writes them straight away; save the document in CATIA to keep them
 
-The buttons are grouped by colour: blue edits rows, green handles the staged edits, amber holds the settings, grey the window itself.
+The bottom row reads like a menu bar: **Edit** and **Add / Remove** drop a menu, the rest are plain buttons. Coloured to match: blue for editing, purple for auto naming, orange for adding and removing, green for the staged edits, grey for the window.
 
-| Button | Does |
-|---|---|
-| Edit selected rows | Opens the name and comment dialog for the selected rows — one, or several as a group |
-| Metal thicknesses | Metal, master, code and spotting for each part operation |
-| Renumber programs | Numbers the programs part operation by part operation |
-| Clear staged edit | Drops the staged values on the selected row, so it shows the document again |
-| Apply staged edits to CATIA | Writes every staged value, without asking to confirm |
-| Edit templates | Adds, edits, reorders and removes the dropdown entries |
-| Edit limits | Sets the allowed stepover, pass overlap and depth of cut values the checks go by |
-| Clear saved settings | Deletes the saved files and restores the shipped templates and limits |
-| Refresh from CATIA | Reads the whole tree again, behind the progress bar |
-| Help | The whole of this page, inside the script |
+| Button | Menu item | Does |
+|---|---|---|
+| **Edit** ▾ | Edit selected rows | Opens the name and comment dialog for the selected rows — one, or several as a group |
+| | Metal thicknesses | Metal, master, code and spotting for each part operation |
+| | Renumber programs | Numbers the programs part operation by part operation |
+| | Edit templates | Adds, edits, reorders and removes the dropdown entries |
+| | Edit limits | Sets the allowed stepover, pass overlap and depth of cut values the checks go by |
+| | Clear saved settings | Deletes the saved files and restores the shipped templates and limits |
+| **Auto name & comment** | | Names and comments whole part operations at once — see **Auto name and comment** below |
+| **Add / Remove** ▾ | Add program | Creates a blank program under a chosen part operation, named afterwards the ordinary way |
+| | Add PP instruction | Creates a blank PP instruction in a chosen program, set afterwards on its own row |
+| | Remove program | Deletes the selected program, its operations with it |
+| | Remove PP instruction | Deletes the selected PP instruction |
+| **Clear staged edits** | | Drops the staged values on the selected row, so it shows the document again |
+| **Apply staged edits** | | Writes every staged value, without asking to confirm |
+| **Refresh from CATIA** | | Reads the whole tree again, behind the progress bar |
+| **Help** | | The whole of this page, inside the script |
+| **Close** | | Closes the window |
+
+**Add** and **Remove** change the document straight away — creating or deleting an activity cannot be staged. Where staged edits are waiting they are confirmed lost first, because the tree is read again afterwards.
 
 ---
 
@@ -64,6 +72,30 @@ Select several rows of one kind — programs with programs, operations with oper
 - **A built name numbers on in sequence.** Press **Use as name** and the first program takes that number, the next the next, and so on down the selection. Dividers keep their names and take no number.
 - **A composed comment is built again for each program** with its own tool and its own measured offset — the description and stage are shared, so one program's tool is never written into another's comment. Dividers get no composed comment.
 - **Anything typed rather than composed** is applied to every row as it stands.
+
+---
+
+## Auto name and comment
+
+**Auto name & comment** does a whole part operation the way the first one was done by hand, and stages the lot. It asks which part operations to work on — all by default.
+
+Empty programs are read as dividers. A heading is asked for each one, from the dividers list, and the programs below it — down to the next divider — take its stage. A blank left in that list skips the divider and leaves the programs under it for you.
+
+Each real program is then given:
+
+- **a name** built from the job, numbered in sequence per part operation;
+- **a comment** composed from its tool, the stage and the machined offset;
+- **operation names** from the stage and each operation's own shape — a finish contour program gives `FINISH CONTOUR`, a semi-finish sweep `SEMI-FINISH SWEEP`.
+
+Nothing is written — every result is staged and reviewed like any other edit. Whatever could not be worked out is listed at the end with what to do about it: a job not filled in leaves the programs' names alone but still names the operations and comments; a program with no divider above it has no stage and is skipped; a program with no tool is commented without one.
+
+The **Propagate to operations** button in the program editor does the same for a single program — it names every operation under it from the program's stage and each operation's shape, and stages the program itself too.
+
+### Templates and custom entries
+
+Both read the live lists, so anything added under **Edit templates** — a new divider heading, a new operation description, a new tool — is used straight away. An added description just gives an extra exact match to aim for; where no list entry fits, the name is still composed from the stage and the shape, so a missing entry never blocks the naming.
+
+The one thing that is **not** driven by the lists is the stage itself. A divider heading, or a program comment, yields a stage only when it carries a stage word the script knows — `Z-LEVEL`, `Z CHECK`, `SEMI-FINISH` (or `SEMI FINISH`), `ROUGHING` or `FINISH`. So a custom heading such as `*** ADDITIONAL PROGRAMS ***` or `*** OPTIONAL PROGRAMS ***` carries no stage: the programs under it are reported as having no stage and left for you, rather than being named to the wrong one. Give a divider a heading that contains a known stage word — or name those programs by hand — and they are done.
 
 ---
 
@@ -120,10 +152,10 @@ A program comment is composed rather than typed:
 |---|---|
 | Tool | The program's tool change, closed up for a ball nose — `T4 16 BN` becomes `16BN` |
 | Description | The description list |
-| `TO ...MM` | The stage: rough +2.0 or +0.7, semi-finish +0.3, finish 0.0, Z check 0.0 |
-| `(M/C: ...MM)` | What the operations actually machine to, from **Offset on part** |
+| `TO ...MM` | The stage: rough +2.0 or +0.7, semi-finish +0.3, finish 0.0, Z check 0.0 — the **Nominal** column in the grid |
+| `(M/C: ...MM)` | What the operations actually machine to, from **Offset on part** — the **M/C** column in the grid, beside Nominal |
 
-The stage figure is what the stage always means and does not move when metal comes off. The machined figure does, and is shown only when the two differ — so a part that is on the master side reads `TO 0.0MM` with nothing after it.
+The stage figure is what the stage always means and does not move when metal comes off. The machined figure does, and is shown only when the two differ — so a part that is on the master side reads `TO 0.0MM` with nothing after it. The grid carries both side by side: **Nominal** for the stage, **M/C** for the machined offset.
 
 A part operation comment is built from ticked lines — the job description, `UPPER IS MASTER`, `METAL IS 1.5MM`, `PROFILES ARE ...MM` with its own value box — with the master and metal lines already filled in from the design part.
 
@@ -188,6 +220,19 @@ A `PPInstruction` — the activity sitting at the head of a program — cuts not
 Renaming the activity does **not** change what gets posted. The instruction lives in the activity's `PP words syntax` parameter, and is set on its own row in the edit window, staged and applied like a name or a comment, and shown in its own **PP instruction** column in the grid.
 
 Each has its own template list, **PP instruction names** and **PP instructions**, and both ship empty — the entries belong to the shop and its machines rather than to the script. Add your own under **Edit templates** and press Save to keep them; they export and import like any other list. Because they ship empty, **Reset this list** on either one empties it rather than restoring anything, and says so before it does.
+
+---
+
+## Add and remove programs
+
+Under the **Add / Remove** menu:
+
+- **Add program** creates a blank manufacturing program under a chosen part operation.
+- **Add PP instruction** creates a blank `PPInstruction` in a chosen program — a PP instruction belongs to a program, not to a part operation, so the program is asked for.
+- **Remove program** deletes the selected program, its operations with it.
+- **Remove PP instruction** deletes the selected PP instruction.
+
+Whatever is added is created empty and named the usual way — pick a name and comment, set the PP instruction on its own row, stage and Apply — so nothing about creating it sidesteps the templates or the staging. Adding and removing change the document immediately and cannot be undone from the window, so each is confirmed first, and any staged edits are confirmed lost because the tree is read again afterwards.
 
 ---
 

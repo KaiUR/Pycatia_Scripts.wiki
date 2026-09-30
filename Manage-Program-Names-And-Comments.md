@@ -1,7 +1,7 @@
 # Manage Program Names And Comments
 
 **File:** `Process_Document_Scripts/Manage_Program_Names_And_Comments.py`  
-**Version:** 1.6  
+**Version:** 1.7  
 **Document Type:** CATProcess
 
 ---
@@ -47,16 +47,21 @@ The bottom row reads like a menu bar: **Edit** and **PP instruction** drop a men
 | **Edit** ▾ | Edit selected rows | Opens the name and comment dialog for the selected rows — one, or several as a group |
 | | Metal thicknesses | Metal, master, code and spotting for each part operation |
 | | Renumber programs | Numbers the programs part operation by part operation |
-| | Edit templates | Adds, edits, reorders and removes the dropdown entries |
+| | Edit templates | Adds, edits, reorders and removes the dropdown entries, the die part abbreviations included |
 | | Edit limits | Sets the allowed stepover, pass overlap and depth of cut values the checks go by |
-| | Clear saved settings | Deletes the saved files and restores the shipped templates and limits |
+| | Forget this document's settings | Clears what was remembered for this job alone — see **What is remembered** |
+| | Clear saved settings | Deletes the saved files and restores the shipped templates and limits; what was remembered for every document goes too |
 | **Auto name & comment** | | Names and comments whole part operations at once — see **Auto name and comment** below |
 | **PP instruction** ▾ | Add blank | Inserts a blank PP instruction, set afterwards on its row, placed by what is selected — pick the program and it goes in first, pick an operation and it goes after it |
 | | Add defined... | Same placement, but a dialog takes the name, comment and instruction first, so a fully defined one goes in in one step |
 | | Remove | Deletes the selected PP instruction |
 | **Clear staged edits** | | Drops the staged values on the selected row, so it shows the document again |
 | **Apply staged edits** | | Writes every staged value, without asking to confirm |
-| **Refresh from CATIA** | | Reads the whole tree again, behind the progress bar |
+| **Report** ▾ | Print preview... | Shows the table as it will print — landscape, with the colours it has on screen |
+| | Print... | Prints it |
+| | Save as HTML... | The same page as a file, for a browser or Excel |
+| | Save as CSV... | The table for a spreadsheet, with the reason a cell was red written into a column of its own |
+| **Refresh from CATIA** | | Reads the whole tree again, behind the progress bar. Staged edits are lost; the code, master, thickness and spotting are kept |
 | **Help** | | The whole of this page, inside the script |
 | **Close** | | Closes the window |
 
@@ -100,17 +105,30 @@ The one thing that is **not** driven by the lists is the stage itself. A divider
 
 ## Checks
 
-Three settings are checked, and a value that is off goes on red:
+A value that is off goes on red. The **stepover** is checked against whichever of three rules the operation answers to:
+
+| The operation | Rule |
+|---|---|
+| **The depo roughing** — CATIA's `Roughing` operation | States its stepover as a pass overlap, so it is held to **50%**, and to its own depth of cut of 1, 1.5 or 2mm, whatever stage its block belongs to |
+| **A remachining** — a contour cutting a face a sweep has already been over | Held to **0.5mm** whatever its stage. The **Stage** column reads `REMACH` where this is the rule being applied |
+| **Everything else** | The allowed list for the stage its divider heading names — roughing **1.5 or 2mm**, semi-finish 1.5 or 1mm, finish 1 or 0.5mm |
+
+A contour is remachining once a sweep has cut in the same divider block — either earlier in the same program, or in an earlier program under the same heading. A contour with no sweep before it in its block, such as a block of Z checks, is an ordinary contour held to its stage. `REMACHIN` anywhere in a contour's name or comment says so outright and is taken whatever its position.
+
+Then two more:
 
 | Setting | Rule |
 |---|---|
-| Stepover | Has to sit on the allowed list for the operation's stage — roughing 3, 2 or 1mm, semi-finish 1.5 or 1mm, finish 1 or 0.5mm |
-| Roughing operation | The CATIA Roughing operation is checked on its own two rules instead, whatever its stage: a pass overlap of 50% and a depth of cut of 1, 1.5 or 2mm |
 | Offset on part | Has to match what the offset rule works out from the stage, master, metal and spotting |
+| Comment | A program whose comment states an offset its block does not cut to is flagged on its **Comment** cell |
 
-The stage is read from the operation's comment or name, or failing that its program's; a name CATIA gave the operation itself — `Roughing.1`, `Sweeping.3` — is its type with a counter, not a statement of the stage, so it is not read as one. Anything that cannot be worked out — no stage, no master, no metal — is not checked, so a red cell is always a value that is genuinely off.
+That last one catches the case this version exists to fix: a depo roughing program commented `32 DEPO R8 ROUGHING SWEEP TO +0.7MM` under a `*** ROUGHING TO +2.0MM ***` heading. The comment is the wrong one, not the heading — recompose it.
 
-All the allowed values are editable under **Edit limits**, as comma separated lists, and saved to `limits.json` once changed.
+The stage is read from the divider heading above the operation first, then its own comment or name, then its program's; a name CATIA gave the operation itself — `Roughing.1`, `Sweeping.3` — is its type with a counter, not a statement of the stage, so it is not read as one. Anything that cannot be worked out — no stage, no master, no metal, an empty list of allowed values — is not checked, so a red cell is always a value that is genuinely off.
+
+All the allowed values are editable under **Edit limits**, as comma separated lists, and saved to `limits.json` once changed. **An empty row checks nothing against it** — which is how the **Z check** and **Z-level roughing** stage rows ship, since no one figure is right for them.
+
+> A `limits.json` saved before 1.7 has its stepover lists put back to the shipped ones, because the roughing figures changed meaning when the depo roughing stopped being read as the ball nose roughing. The window says so when it happens.
 
 ---
 
@@ -151,8 +169,21 @@ A program comment is composed rather than typed:
 |---|---|
 | Tool | The program's tool change, closed up for a ball nose — `T4 16 BN` becomes `16BN` |
 | Description | The description list |
-| `TO ...MM` | The stage: rough +2.0 or +0.7, semi-finish +0.3, finish 0.0, Z check 0.0 — the **Nominal** column in the grid |
+| `TO ...MM` | The stage: rough +2.0 or +0.7, semi-finish +0.3, finish 0.0, Z check 0.0 — the **Nominal** column in the grid. Taken from the divider heading above the program where it states one |
 | `(M/C: ...MM)` | The machine offset the master and metal rule gives — the stage nominal moved to this part's side — the **M/C** column in the grid, beside Nominal |
+
+### Where the stage figure comes from
+
+The two roughing stages both carry the word `ROUGHING`, so no table can tell them apart — the depo roughing leaves +2.0 and the ball nose roughing sweep that follows it leaves +0.7. The figure is therefore read from the **divider heading above the program**, which states it outright:
+
+```
+*** ROUGHING TO +2.0MM ***          ->  +2.0
+*** ROUGHING TO +0.7MM ***          ->  +0.7
+*** SEMI-FINISH TO +0.3MM ***       ->  +0.3
+*** ADDITIONAL PROGRAMS ***         ->  nothing stated, so the stage table decides
+```
+
+The heading is the authority, in this order: the heading above the row, then the row's own comment or name, then its program's. A program's **own** comment is never the authority for its own figure — that comment is the thing being written, and reading it back would make a comment written once from the wrong stage correct itself forever. Where nothing states an offset at all, a CATIA `Roughing` operation is read as the depo roughing it is and left at +2.0.
 
 The stage figure is what the stage always means and does not move when metal comes off. The machine figure does, and is shown only when the two differ — so a part on the master side reads `TO 0.0MM` with nothing after it. The grid carries both side by side: **Nominal** for the stage, **M/C** for the machine offset.
 
@@ -220,6 +251,8 @@ A `PPInstruction` — the activity sitting at the head of a program — cuts not
 
 Renaming the activity does **not** change what gets posted. The instruction lives in the activity's `PP words syntax` parameter, and is set on its own row in the edit window, staged and applied like a name or a comment, and shown in its own **PP instruction** column in the grid.
 
+A PP instruction cuts nothing, so **Propagate to operations** and **Auto name & comment** leave its name alone — it is not named after the stage the way a cut is — and a program's description is read from the first activity under it that does cut.
+
 Each has its own template list, **PP instruction names** and **PP instructions**, and both ship empty — the entries belong to the shop and its machines rather than to the script. Add your own under **Edit templates** and press Save to keep them; they export and import like any other list. Because they ship empty, **Reset this list** on either one empties it rather than restoring anything, and says so before it does.
 
 ---
@@ -234,13 +267,52 @@ Under the **PP instruction** menu, and placed by what is selected the way CATIA 
 
 Adding or removing changes the document immediately and cannot be undone from the window, so each is confirmed first, and any staged edits are confirmed lost because the tree is read again afterwards.
 
+### How the placement works, and a trap in the API
+
+`AddPPInstruction` always appends the new activity at the end of the program, in front of `Stop`, so anything other than "last" means moving it afterwards. Two things about `MoveOperation` had to be settled on a live process in V5-6R2024 (R34) SP3, because its CAA documentation is wrong:
+
+- It moves its second argument to sit immediately **before** its first. The documentation reads *"moves iManufacturingOperation after iReferenceOperation"* — that is the wrong way round.
+- `Start` and `Stop` are **refused** as the reference with a `Type mismatch`. Only real activities can be a reference.
+
+So a placement can only be expressed as the activity the instruction goes in front of: *first in the program* is in front of the first real activity, which is normally the tool change, and *after an operation* is in front of whatever follows that operation. An instruction that belongs after the last operation is already in the right place as created and is not moved at all.
+
+Using `Start` as the reference for "first" is what made earlier versions leave the instruction at the end of the program: the move threw a type mismatch and the instruction stayed where it was created. **Do not take the documentation's word for the argument order again.**
+
 **Programs cannot be added or removed here.** The V5 automation API has no method to create a manufacturing program — the only thing that comes close, `MfgActivities.Add`, needs an already-existing program object, and there is no way to make one. So programs are created and deleted in CATIA (Insert → Manufacturing Program), and this script names, comments, auto-fills, propagates and organises them.
+
+---
+
+## Die part abbreviations
+
+The two letter code in a program name comes from a list under **Edit templates**, written one entry per line as the phrase and the code it stands for:
+
+```
+LOWER POST = LP
+UPPER FLANGE STEELS = US
+RESTRIKE CAM = RC
+```
+
+The phrase is matched wherever it appears in the part operation's name, so the position, the machine and anything else the name carries are ignored:
+
+| Part operation name | Code | Why |
+|---|---|---|
+| `LOWER POST` | `LP` | the phrase matches |
+| `Lower_Post_pos_004_BGI` | `LP` | the same phrase, under the underscores and the trailing junk |
+| `LOWER_POST_POS_004_BGI (MECOF)` | `LP` | the machine in brackets is dropped first |
+| `LOWER SCRAP CUTTER POS_02` | `LC` | longer phrases are tried first, so `LOWER CAM` does not swallow it |
+| `SOMETHING UNLISTED` | `SU` | no phrase fits, so the first and last word's initials |
+
+A name no phrase fits falls back to the first letter of the first and last word — which is what every code used to be, and what reads the wrong letters as soon as anything trails the name: `Lower_Post_pos_004_BGI` gave `LB` before this list existed, the same code as `LOWER BLANKHOLDER`. Add the phrase and it is right from then on.
+
+The code stays editable per part operation in **Metal thicknesses** either way — the list only decides what is suggested. Codes are allowed to collide: `LOWER POST` and `LOWER PAD` are both `LP`, and that is a shop convention rather than something the script tries to resolve.
+
+The list ships with an entry for every die part on the die parts list, each holding the code the old derivation gave it, so nothing changes for a name that already worked.
 
 ---
 
 ## Templates
 
-Every dropdown is fed by a list that **Edit templates** can change — die parts, machines, job descriptions, part operation comments, masters, dividers, operation descriptions, PP instruction names, PP instructions, tools and die numbers. Entries can be added, edited, reordered, sorted and removed, and whole sets exported to a file and imported again, replacing or merging. A file that does not mention a list leaves that list alone. Unticking *Use the entries built into the script* keeps only the entries added by hand; the shipped lists are always held, so any list can be put back.
+Every dropdown is fed by a list that **Edit templates** can change — die parts, machines, job descriptions, part operation comments, masters, dividers, operation descriptions, PP instruction names, PP instructions, tools, die numbers and the die part abbreviations. Entries can be added, edited, reordered, sorted and removed, and whole sets exported to a file and imported again, replacing or merging. A file that does not mention a list leaves that list alone. Unticking *Use the entries built into the script* keeps only the entries added by hand; the shipped lists are always held, so any list can be put back.
 
 ---
 
@@ -253,7 +325,7 @@ Every dropdown is fed by a list that **Edit templates** can change — die parts
 | Cream | Operation |
 | Amber | Divider — a program carrying a `*** heading ***` |
 | Green | A staged Name, Comment or PP instruction, shown in place and waiting for Apply — with a darker mark on the Level column so the row is easy to find |
-| Red cell | A stepover or depth of cut off the allowed values, or an Offset on part that does not match the offset rule — see **Checks** and **Edit limits** |
+| Red cell | A stepover or depth of cut off the allowed values, an Offset on part that does not match the offset rule, or a program comment claiming an offset its block does not cut to — see **Checks** and **Edit limits** |
 | Red text | A setting this operation type should have but does not |
 
 The three tree levels run from blue down to cream, so depth reads as brightness; dividers are amber to stand out from the programs they sit among. A thin blank band sits before each part operation after the first, so each one reads as its own group — it is not a row, cannot be edited and counts for nothing.
@@ -269,5 +341,46 @@ The three tree levels run from blue down to cream, so depth reads as brightness;
 - **CATIA's `No Description` placeholder** is read as no comment at all.
 - **The summary above the grid holds its height.** It shows two part operations and scrolls for the rest, so a process with many part operations cannot squeeze the grid out of the window.
 - **Reading the tree is quick.** Only the first operation of each type is walked parameter by parameter; the rest are read off remembered positions, each one checked by name before its value is trusted, so a big process opens in a fraction of the time it used to.
-- Three files live in `%APPDATA%\pycatia_scripts\Manage_Program_Names_And_Comments\`: `settings.json` holds the programmer initial and the machine, nothing else; `templates.json` holds the template lists once they have been edited; `limits.json` holds the allowed values the checks go by, once edited. **Clear saved settings** deletes all three.
-- Project, die, revision, metal and master belong to the document and are read from it every run, so a part name that fails to parse can never inherit the last job's die number.
+---
+
+## What is remembered
+
+Four files live in `%APPDATA%\pycatia_scripts\Manage_Program_Names_And_Comments\`:
+
+| File | Holds |
+|---|---|
+| `settings.json` | The programmer initial and the machine — what every job shares. Nothing else |
+| `templates.json` | The template lists, once they have been edited |
+| `limits.json` | The allowed values the checks go by, once edited |
+| `documents.json` | What was set for each document, keyed on the document's full path |
+
+**What belongs to one job is kept for that job**, not shared: the Initial, Project, Die and Rev in the Job bar, and the code, master, thickness and spotting set per part operation in **Metal thicknesses**. Nothing in the document states those last four, so without this they would be asked for again on every run and lost on every **Refresh**.
+
+They are kept in **two places at once**, and whichever was written last is the one read back:
+
+| Where | Why |
+|---|---|
+| A string parameter named `MPNC_SETTINGS` on the process | The record travels with the job — copy or rename the CATProcess and it comes too. It only reaches the file when the file is saved in CATIA |
+| `documents.json` | So a run that was never saved is not lost either, and so a read-only model still remembers. Per machine, and keyed on the path, so it does not follow the job if the job moves |
+
+Each record carries the version of the script that wrote it, so a record from an older version can be recognised. The window says where the settings came back from, and names the version where it was not this one.
+
+They are written when **Apply staged edits** is pressed, when **Metal thicknesses** is closed with OK, and when the window is closed.
+
+### Forgetting it again
+
+**Edit → Forget this document's settings** clears what was remembered for this job and nothing else. Both stores go — the entry in `documents.json` and the `MPNC_SETTINGS` parameter — because either one left behind would put it all back on the next run. Closing the window afterwards does not write it back; setting a thickness or applying an edit starts a fresh record. Templates, limits, the shared settings and every name and comment already written are untouched.
+
+Removing the parameter is refused while a parameter dialog or the specification tree has it open in CATIA — the window says so, and it can also simply be deleted in CATIA's parameter tree.
+
+**Clear saved settings** is the blanket version: all four files, the `MPNC_SETTINGS` parameter, and the templates and limits back to the shipped ones.
+
+A die number is only ever read back from this job's own record, never from a shared file, so a part name that fails to parse still cannot inherit another job's die number.
+
+---
+
+## Printing the table
+
+**Report** takes the grid off the screen. **Print preview** and **Print** render it landscape — fifteen columns do not fit portrait — with the colours it has on screen, so a red cell is still red on paper and the printout is a review sheet rather than a list. Above the table sit the document's path, the date and the job summary; each page is numbered.
+
+**Save as HTML** writes the same page to a file. **Save as CSV** writes the values for a spreadsheet; colour cannot come with it, so the reason a cell was red is written into a column of its own, alongside a column saying which rows are staged.
